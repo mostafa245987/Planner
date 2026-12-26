@@ -81,8 +81,6 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
 .cup .water{transition:transform 300ms var(--e-out)}
 .cup .wl{fill:none;stroke:var(--i85);stroke-width:1.5;stroke-linecap:round}
 .cup.empty .wl{opacity:0}
-.hint{display:block;margin-top:-2px;font-size:9px;line-height:13px;color:var(--i55)}
-.hint[hidden]{display:none}
 
 /* ---------- the written areas ---------- */
 .area{padding:0 var(--gutter) 16px}
@@ -90,18 +88,17 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
 .area .hair{margin-top:2px}
 .prio{margin-top:6px;font-size:18px;line-height:31px;color:var(--ink);min-height:31px;outline:0;
   word-break:break-word}
-.prio:empty::before{content:attr(data-ph);color:var(--i55)}
-.band{display:flex;align-items:flex-start;gap:16px;padding:0 var(--gutter) 16px}
-.band .notes{flex:1 1 auto;min-width:0}
-.band .wall{flex:0 0 auto;width:64px}
-.ntext{margin-top:6px;font-size:15px;line-height:26px;color:var(--ink);min-height:52px;outline:0;word-break:break-word}
-.ntext:empty::before{content:attr(data-ph);color:var(--i55)}
-.slot{position:relative;display:block;width:64px;height:64px;border:1px dashed var(--i55);border-radius:1px;
+.prio:empty::before{content:attr(data-ph);font-size:13px;color:rgba(43,27,46,.42)}
+.band{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px;padding:0 var(--gutter) 16px}
+.band .notes,.band .wall{min-width:0}
+.ntext{margin-top:6px;font-size:15px;line-height:26px;color:var(--ink);min-height:64px;outline:0;word-break:break-word}
+.ntext:empty::before{content:attr(data-ph);font-size:12px;color:rgba(43,27,46,.42)}
+.slot{position:relative;display:block;width:100%;height:64px;margin-top:6px;border:1px dashed var(--i55);border-radius:1px;
   display:grid;place-items:center;overflow:hidden;background:none}
 .slot span{font-size:9px;line-height:13px;color:var(--i65)}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slot.has{border-style:solid;border-color:var(--i85)}
-.cap{margin-top:4px;font-size:9px;line-height:13px;color:var(--i65);min-height:13px}
+.cap{margin-top:4px;font-size:9px;line-height:13px;color:var(--i65)}
 
 /* ---------- foot ---------- */
 .foot{padding:0 var(--gutter) 18px}
@@ -180,7 +177,7 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
 <script>
 (function(){
   var K_HAB='planner/habits/v1', K_NOTE='planner/notes/v1', K_VIS='planner/vision/v1',
-      K_DAY='planner/v1', K_HIS='planner/history/v1', K_HINT='planner/hint/v1', K_SEASON='amb';
+      K_DAY='planner/v1', K_HIS='planner/history/v1', K_SEASON='amb';
   var MAXH=6, CUPS=8, STEP=3;                    /* inner height 24 / 8 cups = 3px a cup */
   var ok=(function(){try{localStorage.setItem('__x','1');localStorage.removeItem('__x');return true;}catch(e){return false;}})();
   function get(k,d){ if(!ok) return d; try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
@@ -193,7 +190,6 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
   var extra=get(K_HAB,[]); if(Array.isArray(extra)) extra.slice(HAB.length,MAXH).forEach(function(x){ if(x&&x.n) HAB.push({n:String(x.n),v:String(x.v||'')}); });
   var day=get(K_DAY,null); if(!day||day.date!==today()) day={v:1,date:today(),done:[],water:0,prio:'',notes:'',photo:'',cap:'',closed:false};
   var cups=Math.max(0,Math.min(CUPS,day.water||0));
-  var hint=get(K_HINT,false);
 
   /* ---------- the row ---------- */
   var row=document.getElementById('row');
@@ -209,18 +205,18 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
       b.addEventListener('click',function(){ toggle(i,b); });
       row.appendChild(b);
     });
+    var w=document.createElement('button');
+    w.className='obj water'+(cups?'':' empty'); w.type='button'; w.id='cupBtn';
+    w.setAttribute('aria-label','مياه: '+ar(cups)+' من ٨ أكواب');
+    w.innerHTML='<span class="hanger"></span><span class="dot"></span>'+cupSVG()+
+      '<span class="nm">مياه</span>';
+    w.addEventListener('click',function(){ addCup(w); });
+    row.appendChild(w);
     var add=document.createElement('button');
     add.className='obj obj-add'; add.type='button'; add.setAttribute('aria-label','ضيف عادة');
     add.innerHTML='<span class="hanger"></span><span class="dot"></span><span class="bead bead-add"></span><span class="nm">ضيف عادة</span><span class="hair"></span>';
     add.addEventListener('click',addHabit);
     row.appendChild(add);
-    var w=document.createElement('button');
-    w.className='obj water'+(cups?'':' empty'); w.type='button'; w.id='cupBtn';
-    w.setAttribute('aria-label','مياه: '+ar(cups)+' من ٨ أكواب');
-    w.innerHTML='<span class="hanger"></span><span class="dot"></span>'+cupSVG()+
-      '<span class="nm">مياه</span><span class="hint"'+(hint?' hidden':'')+'>دوس</span>';
-    w.addEventListener('click',function(){ addCup(w); });
-    row.appendChild(w);
     paintCup();
   }
   function cupSVG(){
@@ -252,7 +248,6 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
     save();
   }
   function addCup(w){
-    if(!hint){ hint=true; set(K_HINT,true); var h=w.querySelector('.hint'); if(h) h.hidden=true; }
     if(cups>=CUPS) return;
     cups++; day.water=cups; paintCup(); save();
   }
