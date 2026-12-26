@@ -36,9 +36,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plate{position:relative;height:294px;overflow:hidden}
 .plate img{display:block;width:100%;height:294px;object-fit:cover;object-position:50% 50%}
 .plate .wave{position:absolute;inset-inline:0;bottom:-1px;width:100%;height:26px;display:block}
-html[data-s="spring"] .art-n,html[data-s="summer"] .art-n,html[data-s="autumn"] .art-n{display:none}
-.art-w{display:none}
-html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] .art-w{display:block}
+.plate img.art-w{display:none}
+html[data-s="other"] .plate img.art-n{display:none}
+html[data-s="other"] .plate img.art-w{display:block}
 
 /* ---------- head ---------- */
 .head{padding:16px var(--gutter) 0}
@@ -64,12 +64,23 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
 .bead-add::before,.bead-add::after{content:"";position:absolute;background:var(--i55);border-radius:1px}
 .bead-add::before{left:50%;top:7px;width:1px;height:12px;transform:translateX(-.5px)}
 .bead-add::after{top:50%;left:7px;height:1px;width:12px;transform:translateY(-.5px)}
-.nm{display:block;margin-top:6px;font-size:9px;line-height:15.75px;color:var(--ink);white-space:nowrap;
-  max-width:64px;overflow:hidden;text-overflow:ellipsis}
+.nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  margin-top:6px;min-height:31.5px;font-size:9px;line-height:15.75px;color:var(--ink);
+  max-width:64px;overflow-wrap:anywhere;text-align:center}
 .obj .hair{width:100%;margin-top:1px}
 .obj:active{transform:translateY(1px)}
 .obj:active .hair{background:var(--i85)}
 .obj.water{width:44px}
+.obj-add.open .bead-add{border-color:var(--i85)}
+.obj-add.open .nm{color:var(--i85)}
+.newline{display:none;margin-top:3px}
+.newline.open{display:block}
+.aline{display:block;min-height:15.75px;font-size:12px;line-height:15.75px;color:var(--ink);outline:0;word-break:break-word}
+.aline:empty::before{content:attr(data-ph);font-size:12px;color:rgba(43,27,46,.42)}
+.newline .hair{margin-top:2px}
+.objects.open-line{padding-bottom:8px}
+.page.open-line .plate{height:284px}
+.page.open-line .plate img{margin-top:-10px}
 
 /* the cup */
 .cup{display:block;width:34px;height:36px;margin-top:-4px}
@@ -111,7 +122,8 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
 .close{display:block;font-size:12px;line-height:18px;color:var(--i70);position:relative;padding-bottom:3px}
 .close .hair{position:absolute;inset-inline:0;bottom:0}
 .close.done{color:var(--i85)}
-.sys{display:flex;align-items:center;gap:0;margin-top:14px;font-size:9px;line-height:13px;color:var(--i65)}
+.sys{display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:14px;font-size:9px;line-height:13px;color:var(--i65)}
+.acts{display:flex;align-items:center}
 .sys button,.sys span.sep{position:relative;display:inline-flex;align-items:center;justify-content:center;
   min-width:44px;min-height:44px;padding:0 4px;font-size:9px;line-height:13px;color:var(--i65)}
 .sys button .hair{position:absolute;inset-inline:4px;bottom:9px}
@@ -120,6 +132,7 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
   .fill,.cup .water,.hair,.bead{transition:none!important}
 }
 </style>
+<script>(function(m){if(m!==11&&m!==0&&m!==1)document.documentElement.setAttribute('data-s','other');})(new Date().getMonth());</script>
 </head>
 <body>
 <main class="page">
@@ -137,6 +150,10 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
   <section class="objects" aria-label="العادات">
     <div class="thread"></div>
     <div class="row" id="row"></div>
+    <div class="newline" id="newline">
+      <span class="aline" id="addLine" contenteditable="true" role="textbox" aria-label="اسم العادة" data-ph="اسم العادة"></span>
+      <span class="hair"></span>
+    </div>
   </section>
 
   <section class="area">
@@ -167,9 +184,10 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
     </div>
     <div class="sys">
       <span class="state" id="saved">محفوظ على جهازك</span>
-      <button id="expBtn" type="button">نسخة<span class="hair"></span></button>
-      <button id="impBtn" type="button">استيراد<span class="hair"></span></button>
-      <button id="ambBtn" type="button"><span id="ambName">الخلفية: شتاء</span><span class="hair"></span></button>
+      <span class="acts">
+        <button id="expBtn" type="button">نسخة<span class="hair"></span></button>
+        <button id="impBtn" type="button">استيراد<span class="hair"></span></button>
+      </span>
       <input type="file" id="impFile" accept="application/json,.json" hidden>
     </div>
   </footer>
@@ -177,8 +195,8 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
 <script>
 (function(){
   var K_HAB='planner/habits/v1', K_NOTE='planner/notes/v1', K_VIS='planner/vision/v1',
-      K_DAY='planner/v1', K_HIS='planner/history/v1', K_SEASON='amb';
-  var MAXH=6, CUPS=8, STEP=3;                    /* inner height 24 / 8 cups = 3px a cup */
+      K_DAY='planner/v1', K_HIS='planner/history/v1';
+  var MAXH=5, CUPS=8, STEP=3;                    /* inner height 24 / 8 cups = 3px a cup */
   var ok=(function(){try{localStorage.setItem('__x','1');localStorage.removeItem('__x');return true;}catch(e){return false;}})();
   function get(k,d){ if(!ok) return d; try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
   function set(k,v){ if(!ok) return false; try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
@@ -212,13 +230,37 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
       '<span class="nm">مياه</span>';
     w.addEventListener('click',function(){ addCup(w); });
     row.appendChild(w);
-    var add=document.createElement('button');
-    add.className='obj obj-add'; add.type='button'; add.setAttribute('aria-label','ضيف عادة');
-    add.innerHTML='<span class="hanger"></span><span class="dot"></span><span class="bead bead-add"></span><span class="nm">ضيف عادة</span><span class="hair"></span>';
-    add.addEventListener('click',addHabit);
-    row.appendChild(add);
+    if(HAB.length<MAXH){
+      var add=document.createElement('button');
+      add.className='obj obj-add'; add.type='button'; add.id='addBtn';
+      add.setAttribute('aria-label','ضيف عادة'); add.setAttribute('aria-expanded','false');
+      add.innerHTML='<span class="hanger"></span><span class="dot"></span><span class="bead bead-add"></span>'+
+        '<span class="nm">ضيف عادة</span><span class="hair"></span>';
+      add.addEventListener('click',toggleAdd);
+      row.appendChild(add);
+    }
     paintCup();
   }
+  var nline=document.getElementById('newline'), aline=document.getElementById('addLine'),
+      objs=document.querySelector('.objects'), pg=document.querySelector('.page');
+  function toggleAdd(){
+    var b=document.getElementById('addBtn');
+    if(nline.classList.contains('open')) closeAdd(b); else openAdd(b);
+  }
+  function openAdd(b){
+    nline.classList.add('open'); objs.classList.add('open-line'); pg.classList.add('open-line');
+    b.setAttribute('aria-expanded','true'); b.classList.add('open');
+    aline.textContent=''; aline.focus();
+  }
+  function closeAdd(b){
+    var nm=(aline.textContent||'').replace(/\s+/g,' ').trim();
+    nline.classList.remove('open'); objs.classList.remove('open-line'); pg.classList.remove('open-line'); aline.textContent='';
+    if(b){ b.setAttribute('aria-expanded','false'); b.classList.remove('open'); }
+    if(nm&&HAB.length<MAXH){ HAB.push({n:nm,v:''}); set(K_HAB,HAB); buildRow(); save(); }
+  }
+  aline.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); if(nline.classList.contains('open')) closeAdd(document.getElementById('addBtn')); }
+  });
   function cupSVG(){
     return '<svg class="cup" viewBox="0 0 34 36" aria-hidden="true">'+
       '<defs><clipPath id="cupclip"><path d="M4.2,5 L5.6,29 H28.4 L29.8,5 Z"/></clipPath></defs>'+
@@ -250,11 +292,6 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
   function addCup(w){
     if(cups>=CUPS) return;
     cups++; day.water=cups; paintCup(); save();
-  }
-  function addHabit(){
-    if(HAB.length>=MAXH) return;
-    var nm=prompt('اسم العادة'); if(!nm) return;
-    HAB.push({n:nm.trim(),v:''}); set(K_HAB,HAB); buildRow(); save();
   }
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
@@ -350,22 +387,6 @@ html[data-s="spring"] .art-w,html[data-s="summer"] .art-w,html[data-s="autumn"] 
       }catch(e){}
     };
     r.readAsText(f);
-  });
-
-  /* ---------- seasons ---------- */
-  var SEASONS=['winter','spring','summer','autumn'], AR_NAME={winter:'شتاء',spring:'ربيع',summer:'صيف',autumn:'خريف'};
-  var ambName=document.getElementById('ambName');
-  function applySeason(s){
-    document.documentElement.setAttribute('data-s',s);
-    ambName.textContent='الخلفية: '+AR_NAME[s];
-    try{ localStorage.setItem(K_SEASON,s); }catch(e){}
-  }
-  var season=(function(){ try{ return localStorage.getItem(K_SEASON)||'winter'; }catch(e){ return 'winter'; } })();
-  if(SEASONS.indexOf(season)<0) season='winter';
-  applySeason(season);
-  document.getElementById('ambBtn').addEventListener('click',function(){
-    var i=SEASONS.indexOf(document.documentElement.getAttribute('data-s'));
-    applySeason(SEASONS[(i+1)%SEASONS.length]);
   });
 
   /* ---------- the day's line ---------- */
