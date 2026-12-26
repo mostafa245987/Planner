@@ -71,7 +71,8 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 .plate{position:absolute;left:0;top:0;width:390px;height:320px;overflow:hidden;background:#1B1526}
 #r0 .plate img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 #r0 .sky{position:absolute;left:0;top:0;width:390px;height:320px;pointer-events:none}
-#r0 .st{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%}
+#r0 .st{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:auto;cursor:pointer}
+#r0 .st::after{content:'';position:absolute;left:-19px;top:-19px;width:44px;height:44px;border-radius:50%}
 #r0 .st.closed{background:rgba(239,233,245,.9);box-shadow:0 0 3px 1px rgba(239,233,245,.25)}
 #r0 .st.today{box-shadow:inset 0 0 0 1.5px #EFE9F5,0 0 3px 1px rgba(239,233,245,.2)}
 #r0 .st.future{box-shadow:inset 0 0 0 1px rgba(239,233,245,.25)}
@@ -88,8 +89,10 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 .lg svg{display:block;width:56px;height:60px;overflow:visible}
 #r0 .nm{position:absolute;top:490px;width:96px;text-align:center;font-size:12px;line-height:18px;color:var(--body)}
 #r0 .nm b{font-weight:400;color:var(--amber)}
-@keyframes k0-glow{0%,100%{opacity:calc(var(--o) * .4)}50%{opacity:calc(var(--o) * .6)}}
+@keyframes k0-glow{0%,100%{opacity:calc(var(--o) * .30)}50%{opacity:calc(var(--o) * .75)}}
 #r0 .bloom{animation:k0-glow 9s ease-in-out infinite}
+@keyframes k0-fire{0%,100%{opacity:.45}50%{opacity:.82}}
+#r0 .lit{opacity:.45;animation:k0-fire 3.6s ease-in-out infinite}
 #r0 .lg{--o:.45}
 #r0 .lg.run{--o:.8}
 #r0 .lg.done{--o:1}
@@ -126,8 +129,8 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 .foot button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;
   font-size:12px;line-height:18px;color:var(--meta)}
 #r0 .foot .close{color:var(--amber)}
-body.hidden #r0 .bloom,body.hidden #r0 .surface,body.hidden #r0 .st.closed{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){#r0 .bloom,#r0 .surface,#r0 .st.closed{animation:none!important}}
+body.hidden #r0 .bloom,body.hidden #r0 .lit,body.hidden #r0 .surface,body.hidden #r0 .st.closed{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#r0 .bloom,#r0 .lit,#r0 .surface,#r0 .st.closed{animation:none!important}}
 /* ===== HABITS ===== */
 #r1 .home{width:390px;height:844px;margin:0 auto;position:relative;overflow:hidden;background:#241D33}
 #r1 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -137,13 +140,15 @@ body.hidden #r0 .bloom,body.hidden #r0 .surface,body.hidden #r0 .st.closed{anima
 #r1 .w line{stroke:rgba(239,233,245,.45);stroke-width:1}
 #r1 .hang{position:absolute;left:0;top:0;width:390px;height:844px;pointer-events:none}
 #r1 .th{position:absolute;width:1px;background:rgba(239,233,245,.3)}
-#r1 .lg{position:absolute;width:56px;height:60px;pointer-events:auto;cursor:pointer}
+#r1 .lg{position:absolute;width:56px;height:60px;pointer-events:none}
 #r1 .lg svg{display:block;width:56px;height:60px;overflow:visible}
 #r1 .nm{position:absolute;top:226px;width:96px;text-align:center;font-size:12px;line-height:18px;color:var(--body);z-index:2}
 #r1 .nmscrim{position:absolute;top:224px;width:96px;height:22px;border-radius:11px;background:rgba(24,17,33,.62);filter:blur(14px)}
 #r1 .nm b{font-weight:400;color:var(--amber)}
-@keyframes k1-glow{0%,100%{opacity:calc(var(--o) * .4)}50%{opacity:calc(var(--o) * .6)}}
+@keyframes k1-glow{0%,100%{opacity:calc(var(--o) * .30)}50%{opacity:calc(var(--o) * .75)}}
 #r1 .bloom{animation:k1-glow 9s ease-in-out infinite}
+@keyframes k1-fire{0%,100%{opacity:.45}50%{opacity:.82}}
+#r1 .lit{opacity:.45;animation:k1-fire 3.6s ease-in-out infinite}
 #r1 .lg{--o:.45}
 #r1 .lg.run{--o:.8}
 #r1 .lg.done{--o:1}
@@ -169,8 +174,8 @@ body.hidden #r0 .bloom,body.hidden #r0 .surface,body.hidden #r0 .st.closed{anima
 #r1 .back svg{display:block;width:16px;height:16px}
 #r1 .close{position:absolute;left:322px;top:800px;min-width:44px;min-height:44px;display:inline-flex;
   align-items:center;justify-content:center;font-size:12px;line-height:18px;color:var(--amber)}
-body.hidden #r1 .bloom{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){#r1 .bloom{animation:none!important}}
+body.hidden #r1 .bloom,body.hidden #r1 .lit{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#r1 .bloom,#r1 .lit{animation:none!important}}
 /* ===== WATER ===== */
 #r2 .home{width:390px;height:844px;margin:0 auto;position:relative;overflow:hidden;background:#241D33}
 #r2 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -209,7 +214,7 @@ body.hidden #r2 .surface{animation-play-state:paused}
 #r3 .wd{position:absolute;top:291px;width:45.43px;text-align:center;font-size:12px;line-height:18px;color:rgba(214,208,226,.95);
   text-shadow:0 0 5px rgba(16,13,28,1),0 0 12px rgba(16,13,28,1),0 0 20px rgba(16,13,28,.9);
 }
-#r3 .grid{position:absolute;left:0;top:0;width:390px;height:844px}
+#r3 .grid{position:absolute;left:0;top:0;width:390px;height:844px;pointer-events:none}
 #r3 .cell{position:absolute;width:45.43px;text-align:center}
 #r3 .star{position:absolute;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#EFE9F5;
   box-shadow:0 0 0 1px rgba(36,29,51,.5)}
@@ -221,7 +226,7 @@ body.hidden #r2 .surface{animation-play-state:paused}
 #r3 .today .halo{animation:k3-breath 4s ease-in-out infinite alternate}
 @keyframes k3-slotin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 #r3 .in{animation:k3-slotin 240ms var(--ein) both}
-#r3 .scrim{position:absolute;left:0;top:620px;width:390px;height:224px;
+#r3 .scrim{position:absolute;left:0;top:620px;width:390px;height:224px;pointer-events:none;
   background:linear-gradient(180deg,rgba(36,29,51,0) 0%,rgba(36,29,51,.88) 40%)}
 #r3 .flab{position:absolute;font-size:12px;line-height:18px;color:var(--meta)}
 #r3 .fnum{position:absolute;font-family:'Amiri',serif;font-weight:700;font-size:24px;line-height:34px}
@@ -451,7 +456,7 @@ function init0(){
 
   /* ---------- the lantern: 56x60, brass frame #E8B06A at .55, glass tinted with its habit hue ---------- */
   function lantern(i, hue, state, prog){
-    var g='gg'+i, b='bb'+i;
+    var g='gg'+i, b='bb0'+i;
     var s='<svg viewBox="0 0 56 60" aria-hidden="true"><defs>'
       +'<radialGradient id="'+b+'"><stop offset="0" stop-color="rgba(232,176,106,.55)"/>'
       +'<stop offset=".45" stop-color="rgba(232,176,106,.2)"/><stop offset="1" stop-color="rgba(232,176,106,0)"/></radialGradient>'
@@ -464,6 +469,8 @@ function init0(){
     s+='<rect x="13" y="15" width="30" height="1.8" rx=".9" fill="rgba(232,176,106,.55)"/>';
     /* glass panel */
     s+='<path class="panel" d="M18,17 L20.6,46 Q21,49 24,49 L32,49 Q35,49 35.4,46 L38,17 Z" fill="'+hue+'" stroke="rgba(232,176,106,.55)" stroke-width="1"/>';
+    /* the fire seen through the glass: the panel's own light, above the tint, below the flame */
+    s+='<path class="lit" style="animation-delay:-'+((-0.9*i+3.6)%3.6).toFixed(2)+'s" d="M18,17 L20.6,46 Q21,49 24,49 L32,49 Q35,49 35.4,46 L38,17 Z" fill="url(#'+b+')"/>';
     s+='<path d="M21.5,18 L23.4,47" stroke="rgba(232,176,106,.3)" stroke-width=".8"/>';
     s+='<path d="M34.5,18 L32.6,47" stroke="rgba(232,176,106,.3)" stroke-width=".8"/>';
     /* the lit side faces the moon, screen left */
@@ -507,11 +514,7 @@ function init0(){
       html+='<div class="nm" style="left:'+(c-48)+'px">'+h.n+(h.streak? ' <b>'+ar(h.streak)+'</b>':'')+'</div>';
     });
     document.getElementById('hang-0').innerHTML=html;
-    [].forEach.call(document.querySelectorAll('.lg'),function(el){
-      el.addEventListener('click',function(){
-        el.className='lg done';
-      });
-    });
+    /* the lantern is a door, not a toggle: tapping it opens the room and leaves home's state alone */
   }
 
   /* ---------- the week: seven 6px stars, x280-370 y24-70 ---------- */
@@ -615,7 +618,7 @@ function init1(){
   /* the paint's own wire, measured on the asset: page (0,128) to (390,91) */
   function wireY(x){ return 128 - 0.0949*x; }
   function lantern(i, hue, state, prog){
-    var b='b'+i;
+    var b='b1'+i;
     var s='<svg viewBox="0 0 56 60" aria-hidden="true"><defs>'
       +'<radialGradient id="'+b+'"><stop offset="0" stop-color="rgba(232,176,106,.55)"/>'
       +'<stop offset=".45" stop-color="rgba(232,176,106,.2)"/><stop offset="1" stop-color="rgba(232,176,106,0)"/></radialGradient></defs>';
@@ -624,6 +627,8 @@ function init1(){
     s+='<path d="M14,15 L28,8.5 L42,15 Z" fill="rgba(232,176,106,.55)"/>';
     s+='<rect x="13" y="15" width="30" height="1.8" rx=".9" fill="rgba(232,176,106,.55)"/>';
     s+='<path class="panel" d="M18,17 L20.6,46 Q21,49 24,49 L32,49 Q35,49 35.4,46 L38,17 Z" fill="'+hue+'" stroke="rgba(232,176,106,.55)" stroke-width="1"/>';
+    /* the fire seen through the glass: the panel's own light, above the tint, below the flame */
+    s+='<path class="lit" style="animation-delay:-'+((-0.9*i+3.6)%3.6).toFixed(2)+'s" d="M18,17 L20.6,46 Q21,49 24,49 L32,49 Q35,49 35.4,46 L38,17 Z" fill="url(#'+b+')"/>';
     s+='<path d="M21.5,18 L23.4,47" stroke="rgba(232,176,106,.3)" stroke-width=".8"/>';
     s+='<path d="M34.5,18 L32.6,47" stroke="rgba(232,176,106,.3)" stroke-width=".8"/>';
     s+='<path d="M20.6,20 L22.6,45" stroke="rgba(239,233,245,.28)" stroke-width="1.1" stroke-linecap="round"/>';
@@ -983,7 +988,10 @@ function init5(){
       });
     }
     door(document.getElementById('glass-0'),'2','door');
-    door(document.getElementById('stars-0'),'3','door');
+    /* the stars: the layer is transparent to taps, so each 6px star carries its own 44px finger.
+       no view-transition-name here — a 6px dot has nothing to morph into; the room cross-fades. */
+    var sky=document.getElementById('stars-0');
+    if(sky){ Array.prototype.forEach.call(sky.children,function(st){ door(st,'3',''); }); }
     door(document.getElementById('dBal-0'),'5');
     door(document.getElementById('dJrn-0'),'4');
     var dsky=document.getElementById('dSky-0');
