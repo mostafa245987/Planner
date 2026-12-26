@@ -87,7 +87,9 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 .th{position:absolute;top:416px;width:1px;height:6px;background:rgba(239,233,245,.45)}
 #r0 .lg{position:absolute;top:422px;width:56px;height:60px;pointer-events:auto;cursor:pointer}
 #r0 .lg svg{display:block;width:56px;height:60px;overflow:visible}
-#r0 .nm{position:absolute;top:490px;width:96px;text-align:center;font-size:12px;line-height:18px;color:var(--body)}
+#r0 .nm{position:absolute;top:490px;width:96px;text-align:center;font-size:12px;line-height:18px;color:var(--body);
+  pointer-events:auto;cursor:pointer;padding-bottom:26px}
+#r0 .nm:active{color:var(--amber)}
 #r0 .nm b{font-weight:400;color:var(--amber)}
 @keyframes k0-glow{0%,100%{opacity:calc(var(--o) * .30)}50%{opacity:calc(var(--o) * .75)}}
 #r0 .bloom{animation:k0-glow 9s ease-in-out infinite}
@@ -114,12 +116,13 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 .weekline{position:absolute;left:0;top:154px;width:206px;text-align:right;font-size:12px;line-height:18px;color:var(--meta)}
 #r0 .tasks{position:absolute;left:0;top:0;width:206px}
 #r0 .thead{font-size:12px;line-height:18px;color:var(--meta)}
-#r0 .trow{position:absolute;left:0;width:206px;height:26px}
-#r0 .stone{position:absolute;right:0;top:3px;width:20px;height:20px;border-radius:50%;
+#r0 .trow{position:absolute;left:0;width:206px;height:40px}
+#r0 .stone{position:absolute;right:0;top:10px;width:20px;height:20px;border-radius:50%;
   border:1px solid var(--meta);background:transparent;transition:background 200ms var(--e),border-color 200ms var(--e)}
 #r0 .trow.done .stone{background:rgba(232,176,106,.9);border-color:rgba(232,176,106,.9)}
-#r0 .ttxt{position:absolute;right:30px;left:0;top:0;text-align:right;font-size:15px;line-height:26px;color:var(--body);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#r0 .ttxt{position:absolute;right:30px;left:0;top:0;text-align:right;font-size:15px;line-height:20px;color:var(--body);
+  height:40px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  white-space:normal;word-break:break-word}
 #r0 .glass{width:96px;height:120px}
 #r0 .glass svg{display:block;width:96px;height:120px}
 @keyframes k0-sway{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
@@ -179,15 +182,18 @@ body.hidden #r0 .bloom,body.hidden #r0 .lit,body.hidden #r0 .surface,body.hidden
 #r1 .ring{transition:stroke-dasharray 520ms cubic-bezier(.2,.8,.2,1)}
 #r1 .tasks{position:absolute;left:24px;top:528px;width:206px}
 #r1 .thead{font-size:12px;line-height:18px;color:var(--meta)}
-#r1 .trow{position:absolute;left:0;width:206px;height:26px}
-#r1 .stone{position:absolute;right:0;top:3px;width:20px;height:20px;border-radius:50%;
+#r1 .trow{position:absolute;left:0;width:206px;height:40px}
+#r1 .stone{position:absolute;right:0;top:10px;width:20px;height:20px;border-radius:50%;
   border:1px solid var(--meta);background:transparent;transition:background 200ms var(--e),border-color 200ms var(--e)}
 #r1 .trow.done .stone{background:rgba(232,176,106,.9);border-color:rgba(232,176,106,.9)}
-#r1 .ttxt{position:absolute;right:30px;left:0;top:0;text-align:right;font-size:15px;line-height:26px;color:var(--body);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#r1 .ttxt{position:absolute;right:30px;left:0;top:0;text-align:right;font-size:15px;line-height:20px;color:var(--body);
+  height:40px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  white-space:normal;word-break:break-word}
 #r1 .addline{position:absolute;left:0;top:186px;width:206px;display:flex;align-items:center;gap:8px;
   font-size:15px;line-height:26px;color:var(--meta)}
 #r1 .addline i{flex:1;height:1px;background:rgba(169,156,196,.5)}
+#r1 .addinput{flex:1;min-width:0;height:26px;border:0;outline:0;background:transparent;padding:0;
+  text-align:right;font-family:inherit;font-size:15px;line-height:26px;color:var(--body);caret-color:var(--amber)}
 #r1 .back{position:absolute;left:24px;top:40px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
 #r1 .back svg{display:block;width:16px;height:16px}
 #r1 .close{position:absolute;left:322px;top:800px;min-width:44px;min-height:44px;display:inline-flex;
@@ -222,6 +228,10 @@ body.hidden #r1 .bloom,body.hidden #r1 .lit,body.hidden #r1 .hz,body.hidden #r1 
 #r2 .count .sl{font-size:20px;opacity:.65}
 #r2 .water{position:absolute;left:0;top:0;width:390px;height:844px;pointer-events:none}
 #r2 .tapac{pointer-events:all;cursor:pointer}
+@keyframes k2-invite{0%{transform:scale(.55);opacity:0}6%{opacity:.8}55%{opacity:0}100%{transform:scale(1.6);opacity:0}}
+#r2 .rip.invite{animation:k2-invite 7.5s ease-out infinite;stroke:rgba(214,240,232,.85);stroke-width:1.4}
+#r2 .mylbl{transition:color 900ms ease}
+#r2 .mylbl.warm{color:var(--amber)}
 #r2 .scrim{position:absolute;left:250px;transform:translateX(-50%);top:440px;width:104px;height:30px;border-radius:15px;
   background:rgba(24,17,33,.62);filter:blur(3px)}
 #r2 .mylbl{position:absolute;left:250px;transform:translateX(-50%);top:446px;width:200px;text-align:center;
@@ -253,7 +263,7 @@ body.hidden #r2 .surface,body.hidden #r2 .hz,body.hidden #r2 .mote,body.hidden #
 #r3 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #r3 .room{position:absolute;inset:0;overflow:hidden;background:#1B1526}
 #r3 .room img{display:block;width:390px;height:844px;object-fit:cover;object-position:50% 50%}
-#r3 .back{position:absolute;left:24px;top:18px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
+#r3 .back{position:absolute;left:24px;top:40px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
 #r3 .back svg{display:block;width:16px;height:16px}
 #r3 .month{position:absolute;right:24px;top:22px;font-family:'Amiri',serif;font-weight:700;font-size:24px;line-height:34px;color:var(--disp)}
 #r3 .chev{position:absolute;top:18px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
@@ -275,8 +285,8 @@ body.hidden #r2 .surface,body.hidden #r2 .hz,body.hidden #r2 .mote,body.hidden #
 #r3 .today .halo{animation:k3-breath 4s ease-in-out infinite alternate}
 @keyframes k3-slotin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 #r3 .in{animation:k3-slotin 240ms var(--ein) both}
-#r3 .cell.ahead .num,#r3 .cell.ahead .star{opacity:.28}
-#r3 .cell.spent .num,#r3 .cell.spent .star{opacity:.72}
+#r3 .cell.ahead .num,#r3 .cell.ahead .star{opacity:.62}
+#r3 .cell.spent .num,#r3 .cell.spent .star{opacity:.8}
 #r3 .cell.kept .star{width:11px;height:11px;margin-left:-5.5px;
   box-shadow:0 0 0 1px rgba(36,29,51,.5),0 0 0 3px rgba(239,233,245,.25)}
 #r3 .cell.today .star{background:var(--amber);width:13px;height:13px;margin-left:-6.5px;opacity:1}
@@ -362,13 +372,14 @@ body.hidden #r4 .glow,body.hidden #r4 .light,body.hidden #r4 .hz,body.hidden #r4
     rgba(36,29,51,.30) 140px,rgba(36,29,51,.18) 160px,rgba(36,29,51,0) 175px)}
 #r5 .ring{position:absolute;inset:0;width:390px;height:844px;overflow:visible}
 #r5 .big{position:absolute;left:0;width:390px;text-align:center;font-family:'Amiri',serif;font-weight:700;
-  font-size:40px;line-height:48px;color:#241D33;top:364px}
-#r5 .of{position:absolute;left:0;width:390px;text-align:center;font-size:12px;line-height:18px;color:#352E48;top:421px}
+  font-size:64px;line-height:72px;color:#241D33;top:344px}
+#r5 .of{position:absolute;left:0;width:390px;text-align:center;font-size:13px;line-height:18px;color:#352E48;top:424px}
 #r5 .legend{position:absolute;left:0;top:560px;width:390px;height:284px;
   background:linear-gradient(to bottom,rgba(36,29,51,0) 0,rgba(36,29,51,.88) 44px)}
 #r5 .lrow{position:absolute;left:24px;right:24px;height:26px}
 #r5 .lname{position:absolute;right:0;top:0;font-size:15px;line-height:26px;color:var(--body)}
 #r5 .lstreak{position:absolute;left:0;top:0;font-size:12px;line-height:26px;color:var(--amber);opacity:.9}
+#r5 .lnone{position:absolute;left:24px;right:24px;top:44px;text-align:right;font-size:12px;line-height:18px;color:var(--meta)}
 #r5 .back{position:absolute;left:24px;top:40px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
 #r5 .back svg{display:block;width:16px;height:16px;filter:drop-shadow(0 0 3px rgba(20,15,28,.95)) drop-shadow(0 0 7px rgba(20,15,28,.7))}
 @keyframes k5-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
@@ -392,7 +403,7 @@ body.hidden #r4 .glow,body.hidden #r4 .light,body.hidden #r4 .hz,body.hidden #r4
 body.hidden #r5 .ringshadow,body.hidden #r5 .hz,body.hidden #r5 .mote{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#r5 .seg{animation:none!important;stroke-dashoffset:0!important}
 #r5 .edge{animation:none!important;opacity:.45!important}
-#r5 .ringshadow{animation:none!important;opacity:.4!important}
+#r5 .ringshadow{animation:none!important;opacity:.26!important}
 #r5 .hz,#r5 .mote{animation:none!important}}
 /* ---------- the gate ---------- */
 .wrap{position:absolute;inset:0;display:none}
@@ -477,7 +488,7 @@ body.fade .wrap.on{animation:gatein 320ms cubic-bezier(.2,.8,.2,1)}
     <div class="addline" id="add-1"><b>ضيف</b><i></i></div>
   </section>
   <button class="back" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="rgba(239,233,245,.55)" stroke-width="1.4"><path d="M10 3 L5 8 L10 13"/></svg></button>
-  <button class="close" type="button">اقفل اليوم</button>
+  <button class="close" type="button" id="close-1">اقفل اليوم</button>
 </main>
 </section>
 <section class="wrap" id="r2" data-room="2">
@@ -525,10 +536,10 @@ body.fade .wrap.on{animation:gatein 320ms cubic-bezier(.2,.8,.2,1)}
   <div class="grid drift" id="grid-3"></div>
 
   <div class="scrim"></div>
-  <p class="flab" style="right:24px;top:682px">يوم مسجّل من ٣١</p>
-  <p class="fnum" style="right:24px;top:695px;color:var(--disp)">١٤</p>
+  <p class="flab" style="right:24px;top:682px" id="f1-3">يوم مسجّل</p>
+  <p class="fnum" style="right:24px;top:695px;color:var(--disp)" id="v1-3">٠</p>
   <p class="flab" style="left:24px;top:682px">أطول سلسلة</p>
-  <p class="fnum" style="left:24px;top:695px;color:var(--amber)">٦</p>
+  <p class="fnum" style="left:24px;top:695px;color:var(--amber)" id="v2-3">٠</p>
 </main>
 </section>
 <section class="wrap" id="r4" data-room="4">
@@ -566,7 +577,7 @@ body.fade .wrap.on{animation:gatein 320ms cubic-bezier(.2,.8,.2,1)}
     <input class="writ" id="jf-4" type="text" style="top:326px" placeholder="أي حاجة في دماغك" aria-label="أي حاجة في دماغك">
   </section>
 
-  <button type="button" class="close">اقفل اليوم</button>
+  <button type="button" class="close" id="close-4">اقفل اليوم</button>
 
   <button class="back" type="button" aria-label="رجوع"><svg viewBox="0 0 16 16" fill="none" stroke="rgba(239,233,245,.85)" stroke-width="1.4"><path d="M10 3 L5 8 L10 13"/></svg></button>
 </main>
@@ -588,10 +599,10 @@ body.fade .wrap.on{animation:gatein 320ms cubic-bezier(.2,.8,.2,1)}
     <defs><filter id="soft-5" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="5"/></filter></defs>
     <circle class="ringshadow" cx="195" cy="400" r="140" fill="none"
-      stroke="rgba(16,12,26,.85)" stroke-width="11" filter="url(#soft)" opacity=".4"/>
+      stroke="rgba(16,12,26,.85)" stroke-width="7" filter="url(#soft)" opacity=".26"/>
   </svg>
   <p class="big" id="big-5">٠</p>
-  <p class="of">من ٣٥</p>
+  <p class="of" id="of-5">من ٣١</p>
   <div class="legend" id="legend-5"></div>
   <button class="back" type="button" aria-label="رجوع"><svg viewBox="0 0 16 16" fill="none" stroke="rgba(239,233,245,.85)" stroke-width="1.4"><path d="M10 3 L5 8 L10 13"/></svg></button>
 </main>
@@ -620,13 +631,135 @@ var STORE=(function(){
 var HAB_CAP=5;
 /* one cap for both lists on home: every habit and every task up to five, the room shows the rest */
 var LIST_CAP=5;
-var TASKS=['مراجعة الفصل التالت كله قبل الامتحان','جيم','قراية ٢٠ صفحة','مكالمة ماما','مذاكرة إنجليزي','نوم بدري'];
+/* four tasks, the same four on both screens: there is no task source yet, and a row too short to
+   hit with a thumb is worse than one fewer row */
+var TASKS=['مراجعة الفصل التالت كله قبل الامتحان','جيم','قراية ٢٠ صفحة','مكالمة ماما'];
 var HABITS=[
   {id:'study', n:'مذاكرة', hue:'#E28F8F', streak:4, base:68},
   {id:'sport', n:'رياضة',  hue:'#9FD8C0', streak:2, base:0},
   {id:'read',  n:'قراءة',  hue:'#B9A6E8', streak:0, base:0},
   {id:'sleep', n:'نوم',    hue:'#E8B06A', streak:0, base:0}
 ];
+/* ---------- what the store actually holds, by day ----------
+   Everything on the month, the balance ring and the two foot lines is counted from here.
+   No array of invented days: if he did nothing, the month says nothing. */
+var DATA=(function(){
+  function all(){
+    var o={},i,k,p,d,n;
+    try{
+      for(i=0;i<localStorage.length;i++){
+        k=localStorage.key(i);
+        if(!k||k.indexOf('night.')!==0) continue;
+        p=k.split('.'); if(p.length<3) continue;
+        n=p[1]; d=p[2];
+        o[d]=o[d]||{};
+        try{ o[d][n]=JSON.parse(localStorage.getItem(k)); }catch(e){ o[d][n]=localStorage.getItem(k); }
+      }
+    }catch(e){}
+    return o;
+  }
+  function key(y,m,d){ return y+'-'+(m+1)+'-'+d; }
+  function daysIn(y,m){ return new Date(y,m+1,0).getDate(); }
+  function used(r){ return !!(r && ((r.habits&&r.habits.length) || Number(r.water)>0 || (r.tasks&&r.tasks.length) || (r.journal && Object.keys(r.journal).length) || r.sealed)); }
+  /* a sealed day is read from its snapshot, so nothing can drift after it is closed */
+  function rec(r){
+    if(!r) return null;
+    if(r.sealed) return {habits:r.sealed.habits||[], water:Number(r.sealed.water)||0, tasks:r.sealed.tasks||[], journal:r.sealed.journal||{}};
+    return r;
+  }
+  return {
+    all:all, key:key, daysIn:daysIn,
+    kept:function(y,m){
+      var a=all(), n=daysIn(y,m), map={}, c=0, d, r;
+      for(d=1;d<=n;d++){ r=a[key(y,m,d)]; if(used(r)){ map[d]=1; c++; } }
+      return {map:map, count:c, days:n};
+    },
+    habitDays:function(y,m,id){
+      var a=all(), n=daysIn(y,m), c=0, d, r;
+      for(d=1;d<=n;d++){ r=rec(a[key(y,m,d)]); if(r&&r.habits&&r.habits.indexOf(id)>=0) c++; }
+      return c;
+    },
+    cups:function(y,m){
+      var a=all(), n=daysIn(y,m), c=0, d, r;
+      for(d=1;d<=n;d++){ r=rec(a[key(y,m,d)]); if(r) c+=Number(r.water)||0; }
+      return c;
+    },
+    streak:function(){
+      var a=all(), ks=[], i;
+      for(i in a) if(a.hasOwnProperty(i)&&used(a[i])) ks.push(i);
+      ks.sort();
+      var best=0, run=0, prev=null;
+      ks.forEach(function(k){
+        var t=new Date(k+'T00:00:00');
+        run = (prev && Math.round((t-prev)/86400000)===1) ? run+1 : 1;
+        if(run>best) best=run;
+        prev=t;
+      });
+      return best;
+    }
+  };
+})();
+/* ---------- tasks: the four the prototype ships with, plus any he adds ---------- */
+function myTasks(){ var t=STORE.get('mytasks',[]); return Object.prototype.toString.call(t)==='[object Array]'? t:[]; }
+function allTasks(){ return TASKS.concat(myTasks()); }
+/* ---------- اقفل اليوم: it seals the day ----------
+   One way, for the day: today's habits, cups, tasks and journal are written once into a snapshot
+   under this date, and from then on the day is history. Nothing can edit it afterwards, and the
+   sky and the balance read the snapshot instead of the live keys. */
+function isSealed(date){
+  try{ return localStorage.getItem('night.sealed.'+(date||STORE.day()))!=null; }catch(e){ return false; }
+}
+function sealDay(){
+  var d=STORE.day();
+  if(isSealed(d)) return false;
+  var snap={habits:habitsDone(), water:Number(STORE.get('water',0))||0,
+            tasks:STORE.get('tasks',[]), journal:STORE.get('journal',{})};
+  try{ localStorage.setItem('night.sealed.'+d, JSON.stringify(snap)); }catch(e){ return false; }
+  try{ window.dispatchEvent(new CustomEvent('nightchange',{detail:'sealed'})); }catch(e){}
+  return true;
+}
+function wireClose(el){
+  if(!el) return;
+  function paint(){
+    var on=isSealed();
+    el.textContent = on ? 'اتقفل ✓' : 'اقفل اليوم';
+    el.setAttribute('aria-disabled', on?'true':'false');
+    el.style.opacity = on ? '.75' : '';
+  }
+  paint();
+  window.addEventListener('nightchange',paint);
+  el.addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(isSealed()) return;          /* sealed is sealed: no reopening a day he closed */
+    sealDay();
+    paint();
+  });
+}
+/* ---------- marking a habit, from either room ---------- */
+function toggleHabit(id){
+  if(isSealed()) return false;
+  var d=habitsDone().slice(), k=d.indexOf(id);
+  if(k>=0) d.splice(k,1); else d.push(id);
+  STORE.set('habits',d);
+  return d.indexOf(id)>=0;
+}
+/* repaint one lantern in place, wherever it is: same class, same ring, same one bloom */
+function paintHabit(root, id){
+  if(!root) return;
+  var el=root.querySelector('[data-habit="'+id+'"]');
+  if(!el) return;
+  var h=null, i;
+  for(i=0;i<HABITS.length;i++) if(HABITS[i].id===id) h=HABITS[i];
+  if(!h) return;
+  var done=habitsDone().indexOf(id)>=0, prog=done?100:(h.base||0);
+  el.className = done ? 'lg done' : (prog>0 ? 'lg run' : 'lg');
+  var ring=el.querySelector('.ring');
+  if(ring) ring.setAttribute('stroke-dasharray', prog+' '+(100-prog));
+  if(done){
+    el.classList.add('surge');
+    setTimeout(function(){ el.classList.remove('surge'); }, 900);
+  }
+}
 function habitsDone(){ var d=STORE.get('habits',[]); return Object.prototype.toString.call(d)==='[object Array]'? d: []; }
 function habitProg(h){ return habitsDone().indexOf(h.id)>=0 ? 100 : (h.base||0); }
 function habitClass(h){ return habitsDone().indexOf(h.id)>=0 ? 'lg done' : ((h.base||0)>0 ? 'lg run' : 'lg'); }
@@ -635,7 +768,7 @@ function init0(){
 (function(){
   var AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var DAY=['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-  var CUPS=8, MAXL=5;
+  var CUPS=8;
   function ar(n){ return Number(n).toLocaleString('ar-EG'); }
 
   /* ---------- the lantern: 56x60, brass frame #E8B06A at .55, glass tinted with its habit hue ---------- */
@@ -689,7 +822,7 @@ function init0(){
       var cls=habitClass(h), prog=habitProg(h);
       html+='<span class="th" style="left:'+c+'px"></span>';
       html+='<div class="'+cls+'" id="lg'+i+'" style="left:'+(c-28)+'px" data-habit="'+h.id+'" data-door="1" data-vt="door">'+lantern(i,h.hue,cls,prog)+'</div>';
-      html+='<div class="nm" style="left:'+(c-48)+'px">'+h.n+(h.streak? ' <b>'+ar(h.streak)+'</b>':'')+'</div>';
+      html+='<div class="nm" style="left:'+(c-48)+'px" data-toggle="'+h.id+'">'+h.n+(h.streak? ' <b>'+ar(h.streak)+'</b>':'')+'</div>';
     });
     document.getElementById('hang-0').innerHTML=html;
     /* the lantern is a door, not a toggle: tapping it opens the room and leaves home's state alone */
@@ -755,20 +888,24 @@ function init0(){
   }
 
   /* ---------- the day's tasks: four rows at 26,52,78,104 ---------- */
+  /* the band holds four 40px rows before the week's line would land on the foot; the room
+     shows every task, so a fifth one lives there and home stays a summary */
+  var TASK_CAP=4;
   function renderTasks(phase){
-    var list=TASKS.slice(0,LIST_CAP), done=STORE.get('tasks',[]), html='';
+    var list=allTasks().slice(0,TASK_CAP), done=STORE.get('tasks',[]), html='';
     if(Object.prototype.toString.call(done)!=='[object Array]') done=[];
     list.forEach(function(t,i){
-      html+='<div class="trow'+(done.indexOf(i)>=0?' done':'')+'" style="top:'+(26+i*26)+'px" data-t="'+i+'">'
+      html+='<div class="trow'+(done.indexOf(i)>=0?' done':'')+'" style="top:'+(26+i*40)+'px" data-t="'+i+'">'
         +'<span class="stone"></span><span class="ttxt">'+t+'</span></div>';
     });
     var rows=document.getElementById('taskRows-0');
     rows.innerHTML=html;
     /* the week's line slides down to clear however many rows there are, so a longer list never
        lands on top of it: four rows keep it exactly where it was accepted, at 154 */
-    document.getElementById('weekLine-0').style.top=Math.max(154, 26+list.length*26+8)+'px';
+    document.getElementById('weekLine-0').style.top=Math.max(154, 26+list.length*40+8)+'px';
     [].forEach.call(rows.querySelectorAll('.trow'),function(el){
       el.addEventListener('click',function(){
+        if(isSealed()) return;
         var i=Number(el.getAttribute('data-t')), d=STORE.get('tasks',[]);
         if(Object.prototype.toString.call(d)!=='[object Array]') d=[];
         d=d.slice();
@@ -799,6 +936,7 @@ function init0(){
   /* the gate calls this when home comes back into view, so a habit marked in its room or a cup
      drunk in the water room is the same number here */
   window.refresh0=function(){ applyPhase(new Date().getHours()); };
+  wireClose(document.getElementById('dClose-0'));
 
   setDate();
   window.applyPhase=applyPhase;
@@ -868,6 +1006,7 @@ function init1(){
     [].forEach.call(hang.querySelectorAll('.lg'),function(el){
       el.addEventListener('click',function(ev){
         ev.preventDefault();
+        if(isSealed()) return;
         var id=el.getAttribute('data-habit'), d=habitsDone().slice();
         var k=d.indexOf(id);
         if(k>=0) d.splice(k,1); else d.push(id);
@@ -889,17 +1028,20 @@ function init1(){
       setTimeout(function(){ el.classList.remove('surge'); }, 900);
     }
   }
+  var ADD=document.getElementById('add-1'), ADDHTML=ADD?ADD.innerHTML:'';
   function renderTasks(phase){
     var done=STORE.get('tasks',[]), html='';
     if(Object.prototype.toString.call(done)!=='[object Array]') done=[];
-    TASKS.forEach(function(t,i){
-      html+='<div class="trow'+(done.indexOf(i)>=0?' done':'')+'" style="top:'+(26+i*26)+'px" data-t="'+i+'">'
+    if(ADD) ADD.innerHTML=ADDHTML;
+    allTasks().forEach(function(t,i){
+      html+='<div class="trow'+(done.indexOf(i)>=0?' done':'')+'" style="top:'+(26+i*40)+'px" data-t="'+i+'">'
         +'<span class="stone"></span><span class="ttxt">'+t+'</span></div>';
     });
     var rows=document.getElementById('rows-1');
     rows.innerHTML=html;
     [].forEach.call(rows.querySelectorAll('.trow'),function(el){
       el.addEventListener('click',function(){
+        if(isSealed()) return;
         var i=Number(el.getAttribute('data-t')), d=STORE.get('tasks',[]);
         if(Object.prototype.toString.call(d)!=='[object Array]') d=[];
         d=d.slice();
@@ -910,6 +1052,29 @@ function init1(){
       });
     });
   }
+  /* ضيف: tap it and a real input opens in the list; Enter keeps the task, Escape drops it */
+  if(ADD) ADD.addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(ADD.querySelector('input')) return;
+    ADD.innerHTML='';
+    var inp=document.createElement('input');
+    inp.type='text'; inp.className='addinput'; inp.placeholder='مهمة جديدة'; inp.setAttribute('aria-label','مهمة جديدة');
+    ADD.appendChild(inp); inp.focus();
+    var saved=false;
+    function save(){
+      if(saved) return;               /* Enter and blur both fire; the task is added once */
+      saved=true;
+      var v=inp.value.trim();
+      if(v){ var t=myTasks(); t.push(v); STORE.set('mytasks',t); }
+      renderTasks();
+    }
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){ e.preventDefault(); save(); }
+      if(e.key==='Escape'){ e.preventDefault(); renderTasks(); }
+    });
+    inp.addEventListener('blur',save);
+  });
+  wireClose(document.getElementById('close-1'));
   window.applyPhase=function(hour){
     var phase=(hour<12)?'morning':'evening';
     renderString(phase); renderTasks(phase);
@@ -964,6 +1129,8 @@ function init2(){
       /* the ripple travels out along the waterline and dies: two of them, half a cycle apart */
       +'<ellipse class="rip" cx="48" cy="'+y.toFixed(2)+'" rx="17" ry="2.1" fill="none" stroke="rgba(214,240,232,.5)" stroke-width="1"/>'
       +'<ellipse class="rip" cx="48" cy="'+y.toFixed(2)+'" rx="17" ry="2.1" fill="none" stroke="rgba(214,240,232,.34)" stroke-width="1" style="animation-delay:-3s"/>'
+      /* the invitation ripple: one every 7.5s, so the glass asks for the tap itself */
+      +'<ellipse class="rip invite" cx="48" cy="'+y.toFixed(2)+'" rx="17" ry="2.1" fill="none" stroke="rgba(214,240,232,.85)" stroke-width="1.4"/>'
       +ticks+'</g>'
       +'<path d="M19,10 L26.5,100 Q27,106 34,106 L62,106 Q69,106 69.5,100 L77,10 Z" fill="none" stroke="url(#wall-2)" stroke-width="1.6"/>'
       +'<ellipse cx="48" cy="105.5" rx="23" ry="4.2" fill="rgba(239,233,245,.09)"/>'
@@ -995,9 +1162,13 @@ function init2(){
   var box=document.getElementById('water-2');
   if(box) box.addEventListener('click',function(ev){
     ev.preventDefault();
+    if(isSealed()) return;                 /* the day is closed: the glass does not move */
     STORE.set('water',(level()+1)%(CUPS+1));
     setWater();
   });
+  /* the label warms once on arrival, then settles back to its own colour */
+  var lbl=document.querySelector('.mylbl');
+  if(lbl){ setTimeout(function(){ lbl.classList.add('warm'); setTimeout(function(){ lbl.classList.remove('warm'); },2600); },400); }
   window.applyPhase=function(hour){
     var phase=(hour<12)?'morning':'evening';
     setWater();
@@ -1019,9 +1190,7 @@ function init3(){
   var CX=[343.3,293.9,244.4,195,145.6,96.2,46.7];   /* Sat first, right to left */
   /* the painted moon's lower limb is at page y 213.7, so row 1 starts at limb+24 and the pitch drops to 52 */
   var ROW1=340, PITCH=52;
-  /* demo: the days December shows as kept. real history does not exist yet — the store only
-     remembers today, so no other month can honestly claim a closed day. */
-  var KEPT={5:1,9:1,12:1,17:1,20:1,24:1};
+  /* no invented days: the month shows what the store actually holds for it */
   var now=new Date();
   var todayMid=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   var cur={y:now.getFullYear(), m:now.getMonth()};
@@ -1035,7 +1204,12 @@ function init3(){
     var g=document.getElementById('grid-3'), html='', i, d;
     var y=cur.y, m=cur.m, DAYS=daysIn(y,m), first=satIndex(y,m);
     var isNow=(y===now.getFullYear() && m===now.getMonth());
-    var kept=isNow?KEPT:{};
+    var K=DATA.kept(y,m), kept=K.map;
+    /* the two foot numbers are the same store, counted: days recorded this month, and the
+       longest run of recorded days there has ever been */
+    document.getElementById('f1-3').textContent='يوم مسجّل من '+ar(K.days);
+    document.getElementById('v1-3').textContent=ar(K.count);
+    document.getElementById('v2-3').textContent=ar(DATA.streak());
     document.getElementById('mon-3').textContent=MON[m]+(y!==now.getFullYear()? ' '+arYear(y):'');
     for(i=0;i<7;i++) html+='<div class="wd" style="right:'+(390-CX[i]-22.7).toFixed(1)+'px">'+WD[i]+'</div>';
     for(d=1; d<=DAYS; d++){
@@ -1093,12 +1267,14 @@ function init4(){
     if(!el) return;
     var saved=read()[k];
     if(saved) el.value=saved;
+    if(isSealed()) el.readOnly=true;       /* a sealed day cannot be written into */
     el.addEventListener('input',function(){
       var v=read();
       v[k]=el.value;
       STORE.set('journal',v);
     });
   });
+  wireClose(document.getElementById('close-4'));
   window.applyPhase=function(hour){
     var phase = hour<12 ? 'morning' : 'evening';
     document.body.setAttribute('data-phase', phase);
@@ -1128,15 +1304,12 @@ function init5(){
   /* the month's shape: 35 days, 24 of them kept. Five equal areas, equal shares,
      counter-clockwise from twelve — the ring shows the shape of the month and
      never a magnitude. */
-  var KEPT=[
-    1,1,1,1,1,1,1,           /* area 1 */
-    1,1,1,1,1,1,1,           /* area 2 */
-    1,0,1,1,1,1,1,           /* area 3 */
-    0,1,0,1,0,0,0,           /* area 4 — day 5 moved off the twig at nine o'clock */
-    0,0,1,0,0,0,1            /* area 5 */
-  ];
-
-  var LEGEND=[['مياه',12],['نوم',9],['قراءة',5],['رياضة',7],['مذاكرة',4]];
+  /* the month is whatever the store holds for it: a day is kept if anything was recorded that
+     day. no array of invented days, and the figure below is the count of the same days. */
+  var now=new Date(), MY=now.getFullYear(), MM=now.getMonth();
+  var K=DATA.kept(MY,MM), KEPT=K.map, MONTH_DAYS=K.days;
+  var LEGEND=[['مياه', DATA.cups(MY,MM), 'كوب']];
+  HABITS.forEach(function(h){ LEGEND.push([h.n, DATA.habitDays(MY,MM,h.id), 'يوم']); });
 
   var svg=document.getElementById('ring-5'), ns='http://www.w3.org/2000/svg';
   var frag=document.createDocumentFragment();
@@ -1152,7 +1325,9 @@ function init5(){
     e.style.animationDelay=(i*80)+'ms';
     frag.appendChild(e);
     for(var d=0;d<DAYS;d++){
-      var a1=base+d*step, a2=a1+step, kept=KEPT[i*DAYS+d];
+      var dayNo=i*DAYS+d+1;
+      if(dayNo>MONTH_DAYS) continue;         /* the month's real length, not a made-up 35 */
+      var a1=base+d*step, a2=a1+step, kept=KEPT[dayNo];
       var p=document.createElementNS(ns,'path');
       p.setAttribute('d',arc(a1,a2,R));
       p.setAttribute('fill','none');
@@ -1169,7 +1344,8 @@ function init5(){
 
   /* the count: 0 to 24 over 400ms linear, starting at 300ms */
   var big=document.getElementById('big-5');
-  var TOTAL=KEPT.filter(function(k){return k;}).length;
+  var TOTAL=K.count;
+  document.getElementById('of-5').textContent='من '+ar(MONTH_DAYS);
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce){ big.textContent=ar(TOTAL); }
   else{
@@ -1187,13 +1363,19 @@ function init5(){
 
   /* the legend: five rows on the scrim, name to the right, streak at the left on the row's baseline */
   var lg=document.getElementById('legend-5');
-  LEGEND.forEach(function(row,i){
-    var r=document.createElement('div');
-    r.className='lrow';
-    r.style.top=(40+i*26)+'px';
-    r.innerHTML='<span class="lname">'+row[0]+'</span><span class="lstreak">'+ar(row[1])+' يوم</span>';
-    lg.appendChild(r);
-  });
+  if(TOTAL===0 && DATA.cups(MY,MM)===0){
+    /* nothing has happened yet: one quiet line instead of five rows of zeros */
+    lg.innerHTML='<div class="lnone">مفيش أيام مسجّلة لسه</div>';
+  } else {
+    LEGEND.forEach(function(row,i){
+      var r=document.createElement('div');
+      r.className='lrow';
+      r.style.top=(40+i*26)+'px';
+      /* the unit is on the row: water counts cups, a habit counts days */
+      r.innerHTML='<span class="lname">'+row[0]+'</span><span class="lstreak">'+ar(row[1])+' '+row[2]+'</span>';
+      lg.appendChild(r);
+    });
+  }
 
   /* the room keeps still when it is not the one on screen */
   document.addEventListener('visibilitychange',function(){
@@ -1258,7 +1440,17 @@ function init5(){
     var home=el('0');
     if(!home) return;
     home.addEventListener('click',function(ev){
-      var t=ev.target, n=(t&&t.closest)? t.closest('[data-door]') : null;
+      var t=ev.target;
+      /* the name row under a lantern marks the habit; the lantern itself is still the door */
+      var tg=(t&&t.closest)? t.closest('[data-toggle]') : null;
+      if(tg){
+        ev.preventDefault();
+        var id=tg.getAttribute('data-toggle');
+        toggleHabit(id);
+        paintHabit(el('0'),id); paintHabit(el('1'),id);
+        return;
+      }
+      var n=(t&&t.closest)? t.closest('[data-door]') : null;
       if(!n) return;
       ev.preventDefault();
       SRC=n;
