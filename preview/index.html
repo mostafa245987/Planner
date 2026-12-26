@@ -94,7 +94,7 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 .st.gone{box-shadow:inset 0 0 0 1px rgba(246,238,225,.28)}
 @keyframes k0-twinkle{0%,100%{opacity:.66}50%{opacity:1}}
 #r0 .st.kept{animation:k0-twinkle 12s ease-in-out infinite}
-#r0 .moon{position:absolute;width:64px;height:64px;border-radius:50%;
+#r0 .moon{position:absolute;width:64px;height:64px;border-radius:50%;pointer-events:auto;cursor:pointer;z-index:3;
   background:radial-gradient(circle at 38% 34%,#FFFDF2,#F3E7C6 58%,#E2D2AC 100%);
   box-shadow:0 0 24px 8px rgba(255,248,226,.28),0 0 60px 22px rgba(255,244,214,.14);
   transition:left 900ms var(--e2),top 900ms var(--e2)}
@@ -104,8 +104,8 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 .win.lit{background:#FFD08A;box-shadow:0 0 6px 2px rgba(255,208,138,.55),inset 0 0 0 .5px rgba(255,236,200,.8)}
 #r0 .win.lit::after{content:'';position:absolute;left:-14px;top:-8px;width:37px;height:37px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,208,138,.45),rgba(255,208,138,0) 70%)}
-#r0 .pool{position:absolute;width:54px;height:16px;margin-left:-27px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(255,206,132,.5),rgba(255,206,132,0) 72%);
+#r0 .pool{position:absolute;width:18px;height:12px;margin-left:-9px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(255,206,132,.55),rgba(255,206,132,0) 68%);
   opacity:0;transition:opacity 420ms var(--e)}
 #r0 .pool.lit{opacity:1}
 #r0 .tree{position:absolute;left:-150px;bottom:-40px;width:430px;height:900px;overflow:visible;pointer-events:none;z-index:2}
@@ -114,6 +114,10 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 .tree .flowers{filter:blur(.45px)}
 @keyframes k0-bloomIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 #r0 .blossom{transform-box:fill-box;transform-origin:center;animation:k0-bloomIn 700ms cubic-bezier(.2,.9,.2,1) both}
+#r0 .nowin{position:absolute;left:50%;transform:translateX(-50%);top:312px;z-index:6;display:none;
+  font-size:11px;line-height:15px;padding:3px 9px 4px;border-radius:2px;
+  background:linear-gradient(180deg,#4A362A,#2C1F18);color:#F4E7D0;pointer-events:none;
+  box-shadow:0 1px 2px rgba(4,6,14,.55),inset 0 1px 0 rgba(255,232,196,.20)}
 #r0 .valley{position:absolute;left:0;bottom:0;width:390px;height:200px;pointer-events:none;z-index:4}
 #r0 .waterline{position:absolute;left:-60px;bottom:0;width:510px;height:0;overflow:hidden;
   background:
@@ -243,6 +247,10 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r0 body.hidden #r0 .bloom,#r0 body.hidden #r0 .lit,#r0 body.hidden #r0 .st.kept,#r0 body.hidden #r0 .mote,#r0 body.hidden #r0 .plane,#r0 body.hidden #r0 .waterline,#r0 body.hidden #r0 .ember,#r0 body.hidden #r0 .snow,#r0 body.hidden #r0 .smoke{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#r0 .bloom,#r0 .lit,#r0 .st.kept,#r0 .mote,#r0 .plane,#r0 .waterline,#r0 .ember,#r0 .snow,#r0 .smoke{animation:none!important}
 #r0 .snow.near{opacity:.12}}
+#r0 .back{pointer-events:auto;z-index:9;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(6,8,16,.55),rgba(6,8,16,0) 72%)}
+#r0 .back svg path{stroke:rgba(250,246,252,.96);stroke-width:1.9}
+#r0 ::view-transition,#r0 ::view-transition-group(*),#r0 ::view-transition-old(*),#r0 ::view-transition-new(*){pointer-events:none!important}
 /* ===== HABITS ===== */
 #r1 .home{width:390px;height:844px;margin:0 auto;position:relative;overflow:hidden;background:#241D33}
 #r1 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -307,6 +315,10 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r1 .lg.surge .bloom{animation:k1-surge 900ms ease-out}
 #r1 body.hidden #r1 .bloom,#r1 body.hidden #r1 .lit,#r1 body.hidden #r1 .hz,#r1 body.hidden #r1 .mote,#r1 body.hidden #r1 .ember{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#r1 .bloom,#r1 .lit,#r1 .hz,#r1 .mote,#r1 .ember{animation:none!important}}
+#r1 .back{pointer-events:auto;z-index:9;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(6,8,16,.55),rgba(6,8,16,0) 72%)}
+#r1 .back svg path{stroke:rgba(250,246,252,.96);stroke-width:1.9}
+#r1 ::view-transition,#r1 ::view-transition-group(*),#r1 ::view-transition-old(*),#r1 ::view-transition-new(*){pointer-events:none!important}
 /* ===== WATER ===== */
 #r2 .home{width:390px;height:844px;margin:0 auto;position:relative;overflow:hidden;background:#241D33}
 #r2 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -349,6 +361,10 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r2 .rip{transform-box:fill-box;transform-origin:center;animation:k2-ripple 6s ease-out infinite}
 #r2 body.hidden #r2 .surface,#r2 body.hidden #r2 .hz,#r2 body.hidden #r2 .mote,#r2 body.hidden #r2 .rip{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#r2 .surface,#r2 .hz,#r2 .mote,#r2 .rip{animation:none!important}}
+#r2 .back{pointer-events:auto;z-index:9;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(6,8,16,.55),rgba(6,8,16,0) 72%)}
+#r2 .back svg path{stroke:rgba(250,246,252,.96);stroke-width:1.9}
+#r2 ::view-transition,#r2 ::view-transition-group(*),#r2 ::view-transition-old(*),#r2 ::view-transition-new(*){pointer-events:none!important}
 /* ===== SKY ===== */
 #r3 .home{width:390px;height:844px;margin:0 auto;position:relative;overflow:hidden;background:#241D33}
 #r3 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -401,6 +417,17 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r3 body.hidden #r3 .drift,#r3 body.hidden #r3 .halo,#r3 body.hidden #r3 .hz,#r3 body.hidden #r3 .mote{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#r3 .drift,#r3 .halo,#r3 .hz,#r3 .mote{animation:none!important}
 #r3 .in{animation-duration:120ms!important}}
+#r3 .back{pointer-events:auto;z-index:9;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(6,8,16,.55),rgba(6,8,16,0) 72%)}
+#r3 .back svg path{stroke:rgba(250,246,252,.96);stroke-width:1.9}
+#r3 ::view-transition,#r3 ::view-transition-group(*),#r3 ::view-transition-old(*),#r3 ::view-transition-new(*){pointer-events:none!important}
+#r3 .toBal{position:absolute;left:24px;right:24px;top:766px;height:44px;display:flex;align-items:center;
+  justify-content:center;gap:8px;border-radius:2px;font-size:13px;font-weight:500;color:#F4E7D0;
+  background:linear-gradient(180deg,#4A362A 0%,#3A2A20 58%,#2C1F18 100%);
+  box-shadow:0 1px 2px rgba(4,6,14,.55),inset 0 1px 0 rgba(255,232,196,.20),inset 0 -1px 0 rgba(0,0,0,.35);
+  pointer-events:auto;z-index:8}
+#r3 .toBal svg{display:block;width:14px;height:14px}
+#r3 .toBal:active{filter:brightness(1.15)}
 /* ===== JOURNAL ===== */
 #r4 .home{width:390px;height:844px;margin:0 auto;position:relative;overflow:hidden;background:#241D33}
 #r4 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -453,6 +480,10 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 @media (prefers-reduced-motion:reduce){#r4 .glow,#r4 .light,#r4 .hz,#r4 .mote{animation:none!important}}
 #r4 .back{position:absolute;left:24px;top:40px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;z-index:6}
 #r4 .back svg{display:block;width:16px;height:16px;filter:drop-shadow(0 0 3px rgba(20,15,28,.95))}
+#r4 .back{pointer-events:auto;z-index:9;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(6,8,16,.55),rgba(6,8,16,0) 72%)}
+#r4 .back svg path{stroke:rgba(250,246,252,.96);stroke-width:1.9}
+#r4 ::view-transition,#r4 ::view-transition-group(*),#r4 ::view-transition-old(*),#r4 ::view-transition-new(*){pointer-events:none!important}
 /* ===== BALANCE ===== */
 #r5 .home{width:390px;height:844px;margin:0 auto;position:relative;overflow:hidden;background:#241D33}
 #r5 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -496,6 +527,10 @@ body{margin:0;color:var(--body);background:#241D33;font-family:'PlexAr',sans-ser
 #r5 .edge{animation:none!important;opacity:.45!important}
 #r5 .ringshadow{animation:none!important;opacity:.26!important}
 #r5 .hz,#r5 .mote{animation:none!important}}
+#r5 .back{pointer-events:auto;z-index:9;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(6,8,16,.55),rgba(6,8,16,0) 72%)}
+#r5 .back svg path{stroke:rgba(250,246,252,.96);stroke-width:1.9}
+#r5 ::view-transition,#r5 ::view-transition-group(*),#r5 ::view-transition-old(*),#r5 ::view-transition-new(*){pointer-events:none!important}
 /* ---------- the gate ---------- */
 .wrap{position:absolute;inset:0;display:none}
 .wrap.on{display:block}
@@ -543,6 +578,7 @@ body.fade .wrap.on{animation:gatein 320ms cubic-bezier(.2,.8,.2,1)}
   <div class="hang" id="hang-0"></div>
   <div class="snow near"></div>
 
+  <div class="nowin" id="nowin-0-0"></div>
   <svg class="tree" id="tree-0" viewBox="0 0 190 400" aria-hidden="true"></svg>
 
   <svg class="fence" viewBox="0 0 390 844" aria-hidden="true">
@@ -664,6 +700,7 @@ body.fade .wrap.on{animation:gatein 320ms cubic-bezier(.2,.8,.2,1)}
   <p class="fnum" style="right:24px;top:695px;color:var(--disp)" id="v1-3">٠</p>
   <p class="flab" style="left:24px;top:682px">أطول سلسلة</p>
   <p class="fnum" style="left:24px;top:695px;color:var(--amber)" id="v2-3">٠</p>
+  <button class="toBal" id="toBal-3" type="button" data-door="5">ميزان الشهر<svg viewBox="0 0 16 16" fill="none" stroke="rgba(244,231,208,.9)" stroke-width="1.6"><path d="M10 3 L5 8 L10 13"/></svg></button>
 </main>
 </section>
 <section class="wrap" id="r4" data-room="4">
@@ -960,30 +997,45 @@ function init0(){
   function renderStars(){
     var now=new Date(), plane=document.getElementById('skyPlane-0'), html='';
     var K=DATA.kept(now.getFullYear(), now.getMonth());
+    /* seven stars, seven days, nothing else: the moon is the door to the sky room */
     for(var i=0;i<7;i++){
       var d=now.getDate()-(6-i);
       var kept=!!K.map[d];
       var isToday=(d===now.getDate());
       var x=44+i*40, y=118-Math.round(Math.sin(i/6*Math.PI)*30);
       var cls='st'+(kept?' kept':'')+(isToday?' today':'')+((!kept&&!isToday)?' gone':'');
-      html+='<div class="'+cls+'" style="left:'+x+'px;top:'+y+'px;animation-duration:'+[9,13,11,17,12,15,10][i]+'s;animation-delay:-'+(i*1.7).toFixed(1)+'s" data-door="3"></div>';
+      html+='<div class="'+cls+'" style="left:'+x+'px;top:'+y+'px;animation-duration:'+[9,13,11,17,12,15,10][i]+'s;animation-delay:-'+(i*1.7).toFixed(1)+'s"></div>';
     }
-    /* the moon walks across the month: one day, one step */
+    /* the moon walks across the month: one day, one step. It is also the door to the sky room */
     var days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
     var t=(now.getDate()-1)/Math.max(1,days-1);
-    /* the moon keeps to the left of the sky, clear of the greeting, and walks the month */
     var mx=28+t*52, my=104-Math.round(Math.sin(t*Math.PI)*44);
-    html+='<div class="moon" style="left:'+mx+'px;top:'+my+'px"></div>';
+    html+='<div class="moon" style="left:'+mx+'px;top:'+my+'px" data-door="3" data-vt="door" aria-label="الشهر"></div>';
     plane.innerHTML=html;
   }
 
   /* ---------- the village: one window per habit, four windows, four habits ---------- */
   /* measured on the plate: the four cottage windows that are actually warm in the village */
   var WINDOWS=[[247,274],[290,286],[309,284],[336,287]];
+  /* which window belongs to which habit is remembered by habit id, not by position, so deleting
+     a habit never slides every other habit onto the wrong cottage */
+  var WIN_KEY='night.winmap';
+  function winMap(){ try{ var v=localStorage.getItem(WIN_KEY); if(v) return JSON.parse(v)||{}; }catch(e){} return {}; }
+  function slotFor(id){
+    var m=winMap();
+    if(m[id]!==undefined) return m[id];
+    var used={}, k; for(k in m) used[m[k]]=1;
+    for(var i=0;i<WINDOWS.length;i++){
+      if(!used[i]){ m[id]=i; try{ localStorage.setItem(WIN_KEY,JSON.stringify(m)); }catch(e){} return i; }
+    }
+    return -1;                            /* every window is taken: say so, do not drop it */
+  }
   function renderWindows(){
-    var plane=document.getElementById('midPlane-0'), html='', done=habitsDone();
-    HABITS.slice(0,4).forEach(function(h,i){
-      var p=WINDOWS[i]||WINDOWS[0], lit=done.indexOf(h.id)>=0;
+    var plane=document.getElementById('midPlane-0'), html='', done=habitsDone(), orphan=null;
+    HABITS.slice(0,LIST_CAP).forEach(function(h,i){
+      var slot=slotFor(h.id);
+      if(slot<0){ orphan=orphan||h; return; }
+      var p=WINDOWS[slot]||WINDOWS[0], lit=done.indexOf(h.id)>=0;
       html+='<div class="win'+(lit?' lit':'')+'" style="left:'+(p[0]-6)+'px;top:'+(p[1]-7)+'px" data-habit-win="'+h.id+'"></div>';
       if(lit){
         /* two plumes four seconds apart, so one is always in the air and the chimney never
@@ -994,6 +1046,11 @@ function init0(){
       html+='<div class="pool'+(lit?' lit':'')+'" style="left:'+p[0]+'px;top:'+(p[1]+11)+'px" data-habit-pool="'+h.id+'"></div>';
     });
     plane.innerHTML=html;
+    var note=document.getElementById('nowin-0-0');
+    if(note){
+      if(orphan){ note.style.display='block'; note.textContent='«'+orphan.n+'» مفيش لها نافذة في القرية'; }
+      else note.style.display='none';
+    }
   }
 
   /* ---------- the tree: the season, in code, from the days he has closed ----------
@@ -1042,9 +1099,15 @@ function init0(){
     SAMPLES.forEach(function(q){var dx=q[0]-p[0],dy=q[1]-p[1],d=dx*dx+dy*dy;if(d<bd){bd=d;best=q;}});
     return best;
   }
+  /* the tree grows across the months: it counts every kept day since the first of January, so
+     the first of a new month never takes the flowers away. Only a new year starts it bare. */
+  function keptThisYear(){
+    var now=new Date(), y=now.getFullYear(), t=0;
+    for(var m=0;m<=now.getMonth();m++){ try{ t+=DATA.kept(y,m).count||0; }catch(e){} }
+    return t;
+  }
   function renderTree(){
-    var now=new Date(), K=DATA.kept(now.getFullYear(), now.getMonth());
-    var days=K.days||30;
+    var total=keptThisYear();
     var svg=document.getElementById('tree-0');
     if(!svg) return;
     var html='<g class="twigs">';
@@ -1053,7 +1116,7 @@ function init0(){
     });
     html+='</g><g class="flowers">';
     var pts=BLOSSOM.map(snap);
-    var n=K.count===0 ? 0 : Math.max(4, Math.round(Math.min(1,K.count/days)*pts.length));
+    var n=total===0 ? 0 : Math.max(4, Math.round(Math.min(1,total/30)*pts.length));
     /* the bloom opens on the upper twigs first, where the eye lands, then spreads down */
     var order=pts.slice().sort(function(p,q){ return (p[1]-q[1]) || (q[0]-p[0]); });
     var vis=order.filter(function(p){return p[0]>=90;}).concat(order.filter(function(p){return p[0]<90;}));
@@ -1375,7 +1438,9 @@ function init2(){
   if(box) box.addEventListener('click',function(ev){
     ev.preventDefault();
     if(isSealed()) return;                 /* the day is closed: the glass does not move */
-    STORE.set('water',(level()+1)%(CUPS+1));
+    var l=level();
+    if(l>=CUPS) return;                    /* the glass is full: no write, no redraw, no ripple */
+    STORE.set('water',l+1);
     setWater();
   });
   /* the label warms once on arrival, then settles back to its own colour */
@@ -1438,7 +1503,9 @@ function init3(){
         star='<span class="star'+(isToday?' glow':'')+'" style="top:'+starY+'px"></span>';
         if(isToday) star='<span class="halo" style="position:absolute;left:50%;top:'+(starY-6)+'px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle,rgba(232,176,106,.55),rgba(232,176,106,0) 70%)"></span>'+star;
       }
-      html+='<div class="'+cls+'" style="left:'+(390-x-22.7).toFixed(1)+'px;top:0;height:844px;position:absolute;width:45.43px;animation-delay:'+(row*20)+'ms">'
+      /* the cells fill from the right, the same edge the weekday labels sit on: Saturday is the
+         rightmost column, so a row read right to left ascends */
+      html+='<div class="'+cls+'" style="right:'+(390-x-22.7).toFixed(1)+'px;top:0;height:844px;position:absolute;width:45.43px;animation-delay:'+(row*20)+'ms">'
         +star+'<span class="num" style="top:'+(yy-9)+'px">'+ar(d)+'</span></div>';
     }
     g.innerHTML=html;
@@ -1458,6 +1525,14 @@ function init3(){
   window.applyPhase(new Date().getHours());
   function gate(){ document.body.classList.toggle('hidden', document.hidden===true); }
   document.addEventListener('visibilitychange',gate); gate();
+  /* the balance is the month's summary: one clear way in, from the month itself */
+  var tb=document.getElementById('toBal-3');
+  if(tb) tb.addEventListener('click',function(e){
+    e.preventDefault();
+    try{ tb.style.viewTransitionName='door'; }catch(err){}
+    if(window.GATE&&GATE.show) GATE.show('5',true);
+    setTimeout(function(){ try{ tb.style.viewTransitionName=''; }catch(err){} },700);
+  });
 })();
 
 }
@@ -1481,11 +1556,21 @@ function init4(){
     if(saved) el.value=saved;
     if(isSealed()) el.readOnly=true;       /* a sealed day cannot be written into */
     el.addEventListener('input',function(){
+      /* the gate closes on this door too: a sealed day takes no writing, and the field goes back
+         to what the sealed snapshot holds instead of drifting away from it */
+      if(isSealed()){ el.readOnly=true; el.value=read()[k]||''; return; }
       var v=read();
       v[k]=el.value;
       STORE.set('journal',v);
     });
   });
+  /* the seal can happen in this room or on home; either way the page locks at that moment */
+  function lockPage(){
+    if(!isSealed()) return;
+    FIELDS.forEach(function(p){ if(p[1]){ p[1].readOnly=true; } });
+  }
+  window.addEventListener('nightchange',function(e){ if(!e.detail||e.detail==='sealed') lockPage(); });
+  lockPage();
   wireClose(document.getElementById('close-4'));
   window.applyPhase=function(hour){
     var phase = hour<12 ? 'morning' : 'evening';
@@ -1555,13 +1640,23 @@ function init5(){
   svg.appendChild(frag);
 
   /* the count: 0 to 24 over 400ms linear, starting at 300ms */
-  var big=document.getElementById('big-5');
+  var big=document.getElementById('big-5'), ofEl=document.getElementById('of-5');
   var TOTAL=K.count;
-  document.getElementById('of-5').textContent='من '+ar(MONTH_DAYS);
+  /* Amiri's Arabic-Indic zero is a dot: at 64px it reads as a speck, not as a number. So the
+     empty month draws no figure at all — an empty ring and one calm line under it. */
+  if(TOTAL===0){
+    big.style.display='none';
+    ofEl.textContent='مفيش أيام مسجّلة في الشهر ده';
+    ofEl.style.top='386px';
+    ofEl.style.fontSize='15px';
+    ofEl.style.lineHeight='24px';
+  } else {
+    ofEl.textContent='من '+ar(MONTH_DAYS);
+  }
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ big.textContent=ar(TOTAL); }
+  if(reduce){ big.textContent=TOTAL===0? '' : ar(TOTAL); }
   else{
-    setTimeout(function(){
+    if(TOTAL>0) setTimeout(function(){
       var t0=null;
       function tick(t){
         if(t0===null) t0=t;
@@ -1576,8 +1671,9 @@ function init5(){
   /* the legend: five rows on the scrim, name to the right, streak at the left on the row's baseline */
   var lg=document.getElementById('legend-5');
   if(TOTAL===0 && DATA.cups(MY,MM)===0){
-    /* nothing has happened yet: one quiet line instead of five rows of zeros */
-    lg.innerHTML='<div class="lnone">مفيش أيام مسجّلة لسه</div>';
+    /* nothing has happened yet: the ring already says it once, in the middle, so the legend
+       stays empty rather than repeating the same sentence a second time */
+    lg.innerHTML='';
   } else {
     LEGEND.forEach(function(row,i){
       var r=document.createElement('div');
@@ -1685,6 +1781,84 @@ function init5(){
       var b=r.querySelector('.back'); if(b) back(b);
     });
   });
+
+  /* ---------- diag: ?diag=1 prints what the page did, on the screen, read only ----------
+     It exists so one screenshot from his phone answers "which path ran, and why" without asking
+     him to reproduce anything. It never writes: the panel takes no pointer events, the store is
+     only read, and no text he typed (tasks, journal) is ever printed - counts and states only. */
+  (function(){
+    var ON=/(?:^|[?&#])diag=1(?:[&#]|$)/.test(String(location.search)+String(location.hash));
+    if(!ON) return;
+    var LOG=[], REFUSED=0, T0=new Date();
+    function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);}
+    function push(tag,msg){LOG.push(hm()+' '+tag+' '+msg); if(LOG.length>26) LOG.shift(); paint();}
+    window.DIAGLOG=push;
+
+    /* which object a finger actually reached, and every store write, without touching either */
+    document.addEventListener('click',function(ev){
+      var t=ev.target, d='?';
+      if(t&&t.tagName){ d=t.tagName.toLowerCase()+(t.id?'#'+t.id:'')+((typeof t.className==='string'&&t.className.trim())?'.'+t.className.trim().split(/\s+/)[0]:''); }
+      push('[TAP]',Math.round(ev.clientX)+','+Math.round(ev.clientY)+' -> '+d);
+    },true);
+    var _show=show;
+    show=function(id){ push('[ROOM]',(function(){try{return GATE.key()}catch(e){return '?'}})()+' -> '+id); return _show.apply(null,arguments); };
+    var _tog=toggleHabit;
+    toggleHabit=function(id){ var r=_tog.apply(null,arguments); if(r===false){ REFUSED++; push('[REFUSE]','habit '+id+' (sealed '+STORE.day()+')'); } else push('[HABIT]',id+' -> '+(r?'on':'off')); return r; };
+    var _seal=sealDay;
+    sealDay=function(){ var r=_seal.apply(null,arguments); push('[SEAL]',r===false?'refused (already sealed)':'sealed '+STORE.day()); return r; };
+    var _set=STORE.set;
+    /* content keys: count only, never the value */
+    var CONTENT={'tasks':1,'journal':1,'list':1};
+    function safeVal(k,v){
+      if(CONTENT[k]) return 'n='+(v&&v.length!==undefined?v.length:0);
+      if(v===null||typeof v==='number'||typeof v==='boolean') return String(v);
+      if(Object.prototype.toString.call(v)==='[object Array]'){
+        if(k==='habits') return 'n='+v.length+' '+JSON.stringify(v);
+        return 'n='+v.length;
+      }
+      if(typeof v==='string') return /^[A-Za-z0-9_.:-]{1,24}$/.test(v)? v : 'str('+v.length+')';
+      return typeof v;
+    }
+    STORE.set=function(k,v){ var r=_set.apply(STORE,arguments); push('[SET]',k+' -> '+safeVal(k,v)); return r; };
+
+    var box=null;
+    function paint(){
+      if(!box){
+        box=document.createElement('div');
+        box.id='diag';
+        box.setAttribute('aria-hidden','true');
+        box.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;'
+          +'background:rgba(6,8,14,.93);color:#E9E4D6;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;'
+          +'padding:12px 12px 10px;white-space:pre-wrap;direction:ltr;text-align:left;pointer-events:none;overflow:hidden;'
+          +'-webkit-font-smoothing:antialiased';
+        document.body.appendChild(box);
+      }
+      var d=new Date();
+      var key='', room='?';
+      try{ key=STORE.day(); }catch(e){}
+      try{ room=GATE.key(); }catch(e){}
+      var seal=false; try{ seal=isSealed(key); }catch(e){}
+      var hab=[], cups=0, tasks=0, jr=0;
+      try{ hab=habitsDone()||[]; }catch(e){}
+      try{ cups=Number(STORE.get('water',0))||0; }catch(e){}
+      try{ var t=STORE.get('tasks',[]); tasks=t&&t.length?t.length:0; }catch(e){}
+      try{ var j=STORE.get('journal',{}); jr=j?(Object.keys(j).length):0; }catch(e){}
+      var off=-d.getTimezoneOffset()/60;
+      var lines=[];
+      lines.push('NIGHT DIAG   ?diag=1   read only');
+      lines.push('');
+      lines.push('[ENV]   '+key+'  '+hm()+'  utc'+(off>=0?'+':'')+off+'  room '+room);
+      lines.push('[SEAL]  '+(seal?'SEALED for '+key+'  (edits refused: '+REFUSED+')':'open - no seal'));
+      lines.push('[STATE] habits '+hab.length+' '+JSON.stringify(hab));
+      lines.push('        cups '+cups+'/8   tasks done '+tasks+'/3   journal entries '+jr);
+      lines.push('');
+      lines.push('[LOG]   '+LOG.length+' events, newest last');
+      for(var i=0;i<LOG.length;i++) lines.push('  '+LOG[i]);
+      box.textContent=lines.join(String.fromCharCode(10));
+    }
+    push('[BOOT]','loaded '+STORE.day());
+    setInterval(paint,1000);
+  })();
 })();
 </script>
 </body>
