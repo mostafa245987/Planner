@@ -1599,6 +1599,7 @@ return {id:id,n:n,
  hue:(function(x){x=HABIT_COLOR_OLD[x]||x;return HABIT_COLORS.indexOf(x)>=0?x:HABIT_COLORS[i%HABIT_COLORS.length];})(h.hue),
  v:Math.max(0,Math.min(3,Math.round(Number(h.v))||0)),
  care:HABIT_CARE.indexOf(h.care)>=0?h.care:HABIT_CARE[i%4],
+ area:['body','mind','soul','care'].indexOf(h.area)>=0?h.area:'',
  target:{value:val,unit:HABIT_UNITS.indexOf(t.unit)>=0?t.unit:'time'}};
 }
 function loadHabitDefs(){
@@ -2065,7 +2066,7 @@ var meta=document.getElementById('taskMeta');
 var over=all.length-TASK_CAP;
 if(meta){
 meta.innerHTML=all.length
-? '<span class="tcount">خلصت&nbsp;<bdi>'+ar(doneN)+'</bdi>&nbsp;من&nbsp;<bdi>'+ar(all.length)+'</bdi></span>'
+? '<span class="tcount">'+(doneN?('خلصت&nbsp;<bdi>'+ar(doneN)+'</bdi>، والباقي على مهلك'):'على مهلك، واحدة واحدة')+'</span>'
 +(over>0?' <button type="button" class="taskmore" aria-expanded="'+!!window.__tasksOpen+'" aria-label="'
 +(window.__tasksOpen?'اقفل قائمة المهام':'شوف كل المهام — باقي '+window.__pl(over,'مهمة واحدة','مهمتين','مهام','مهمة'))
 +'">'+(window.__tasksOpen?'اقفل القائمة':'شوف الكل')+'</button>':'') : '';
@@ -3835,6 +3836,7 @@ function formSheet(existing){
    if(savedDraft.v>=0&&savedDraft.v<=3)draft.v=Math.round(savedDraft.v);
    if(FL.CARE.some(function(c){return c.n===savedDraft.care;}))draft.care=savedDraft.care;
    if(savedDraft.target&&savedDraft.target.value>=1&&savedDraft.target.value<=999&&UNITS.some(function(u){return u[0]===savedDraft.target.unit;}))draft.target={value:Math.round(savedDraft.target.value),unit:savedDraft.target.unit};
+   if(['body','mind','soul','care'].indexOf(savedDraft.area)>=0)draft.area=savedDraft.area;
   }}catch(e){}
  function clearDraft(){try{localStorage.removeItem(draftKey);}catch(e){}}
  var html='<h2 id="habitSheetTitle">'+(existing?'تعديل العادة':'عادة جديدة')+'</h2>'
@@ -3861,6 +3863,10 @@ function formSheet(existing){
  +'<select id="habitUnit" aria-label="وحدة الهدف">'
  +UNITS.map(function(u){return '<option value="'+u[0]+'"'+(draft.target.unit===u[0]?' selected':'')+'>'+u[1]+'</option>';}).join('')
  +'</select></div>'
+ +'<label class="hlab" for="habitArea">حوضها في الحديقة</label>'
+ +'<select id="habitArea">'
+ +[['','تلقائي من الاسم'],['body','حوض الجسم'],['mind','حوض العقل'],['soul','حوض الروح'],['care','حوض العناية']].map(function(a){return '<option value="'+a[0]+'"'+((draft.area||'')===a[0]?' selected':'')+'>'+a[1]+'</option>';}).join('')
+ +'</select>'
  +'<div class="hpreview" id="habitPreview"></div>'
  +'<p class="herr" id="habitErr" role="alert"></p>'
  +'<div class="hactions"><button type="button" class="hsave" id="habitSave">'+(existing?'احفظ التعديل':'زوّد العادة')+'</button>'
@@ -3874,10 +3880,12 @@ function formSheet(existing){
   if(hc) hc.textContent=ar(window.__glen(nameIn.value.trim()))+' / '+ar(14)+' حرف';
   var val=Math.max(1,Math.min(999,Math.round(Number(String(sheet.querySelector('#habitTarget').value).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}).replace(/[^0-9]/g,'')))||1));
   draft.target={value:val,unit:sheet.querySelector('#habitUnit').value};
-  if(draftDirty){try{if(nameIn.value.trim())localStorage.setItem(draftKey,JSON.stringify({n:nameIn.value,hue:draft.hue,v:draft.v,care:draft.care,target:draft.target}));else localStorage.removeItem(draftKey);}catch(e){}}
+  draft.area=sheet.querySelector('#habitArea').value;
+  if(draftDirty){try{if(nameIn.value.trim())localStorage.setItem(draftKey,JSON.stringify({n:nameIn.value,hue:draft.hue,v:draft.v,care:draft.care,area:draft.area,target:draft.target}));else localStorage.removeItem(draftKey);}catch(e){}}
   sheet.querySelector('#habitPreview').innerHTML='<svg class="hpreview-lantern" viewBox="0 0 36 48" aria-hidden="true"><path d="M18 2v6" stroke="var(--brass)" stroke-width="2"/><rect x="7" y="10" width="22" height="30" rx="5" fill="'+draft.hue+'" fill-opacity=".55" stroke="var(--brass)" stroke-width="1.6"/><path d="M11 12v26M25 12v26" stroke="rgba(201,154,91,.5)" stroke-width="1"/><path class="pvflame" d="M18 19c3 5 4.2 8.4 4.2 11.4 0 3.6-1.9 5.6-4.2 5.6s-4.2-2-4.2-5.6c0-3 1.2-6.4 4.2-11.4z" fill="#FFD88A"/><path d="M18 25c1.6 2.6 2.2 4.4 2.2 6 0 1.9-1 3-2.2 3s-2.2-1.1-2.2-3c0-1.6.6-3.4 2.2-6z" fill="#FFF3D0"/><rect x="12" y="40" width="12" height="4" rx="2" fill="var(--brass)"/></svg>'+FL.plant(5,draft.hue,draft.hue,draft.v)
    +'<div><b><bdi>'+esc(nm)+'</bdi></b><span>'+speciesName(draft.v)+' · '+draft.care
-   +' · <bdi class="nowrap">'+esc(window.__habitTargetText(draft))+'</bdi></span></div>';
+   +' · <bdi class="nowrap">'+esc(window.__habitTargetText(draft))+'</bdi>'
+   +' · '+({body:'حوض الجسم',mind:'حوض العقل',soul:'حوض الروح',care:'حوض العناية'}[draft.area]||'حوض تلقائي')+'</span></div>';
  }
  function press(sel,attr,val){
   [].forEach.call(sheet.querySelectorAll(sel),function(b){
@@ -3920,6 +3928,7 @@ sheet.querySelector('#habitTarget').addEventListener('keydown',function(e){ if(e
   if(v!==t.value){t.value=v;try{t.setSelectionRange(cur,cur);}catch(err){}}
   preview();});
  sheet.querySelector('#habitUnit').addEventListener('change',function(){draftDirty=true;preview();});
+ sheet.querySelector('#habitArea').addEventListener('change',function(){draftDirty=true;preview();});
  sheet.querySelector('[data-hcancel]').addEventListener('click',function(){clearDraft();closeSheet();});
  sheet.querySelector('#habitSave').addEventListener('click',function(){
   var nm=nameIn.value.replace(/[\u202A-\u202E\u2066-\u2069\u200E\u200F\u200B]/g,'').replace(/\s+/g,' ').trim();
@@ -3932,7 +3941,7 @@ sheet.querySelector('#habitTarget').addEventListener('keydown',function(e){ if(e
   var val=Math.round(Number(String(sheet.querySelector('#habitTarget').value).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}).replace(/[^0-9]/g,'')));
   if(!isFinite(val)||val<1||val>999){err.textContent='الهدف لازم يكون رقم من ١ إلى ٩٩٩.';err.classList.remove('show');void err.offsetWidth;err.classList.add('show');return;}
   clearDraft();
-  draft.n=nm; draft.target={value:val,unit:sheet.querySelector('#habitUnit').value};
+  draft.n=nm; draft.target={value:val,unit:sheet.querySelector('#habitUnit').value}; draft.area=sheet.querySelector('#habitArea').value;
   if(existing){
    HABITS.forEach(function(h,i){if(h.id===existing.id)HABITS[i]=draft;});
   }else{
@@ -3991,7 +4000,8 @@ function manageSheet(){
  +HABITS.map(function(h,i){
    return '<div class="hrow"><span class="hdot" style="background:'+h.hue+'" aria-hidden="true"></span>'
    +'<span class="hmeta"><b><bdi>'+esc(h.n)+'</bdi></b><span>'+speciesName(window.__habitSpecies(h,i))
-   +' · '+esc(h.care)+' · <bdi class="nowrap">'+esc(window.__habitTargetText(h))+'</bdi></span></span>'
+   +' · '+esc(h.care)+' · <bdi class="nowrap">'+esc(window.__habitTargetText(h))+'</bdi>'
+   +({body:' · حوض الجسم',mind:' · حوض العقل',soul:' · حوض الروح',care:' · حوض العناية'}[h.area]||'')+'</span></span>'
    +'<button type="button" data-hedit="'+h.id+'"'+(sealed?' disabled':'')+' aria-label="تعديل '+esc(h.n)+'">تعديل</button>'
    +'<button type="button" class="hdel" data-hdel="'+h.id+'"'+(sealed||HABITS.length<=1?' disabled':'')+' aria-label="حذف '+esc(h.n)+'">حذف</button></div>';
   }).join('')+'</div>'
@@ -4136,22 +4146,22 @@ var panel=document.createElement('section');panel.className='lowpanel';panel.set
 var range=box.querySelector('input'),out=box.querySelector('output');
 function sealed(){try{return localStorage.getItem('night.sealed.'+day)!=null;}catch(e){return false;}}
 function done(){try{var a=JSON.parse(localStorage.getItem('night.habits.'+day)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
-function stepText(h,i){var u=h.target&&h.target.unit;var m={page:['صفحة واحدة بس تكفي','افتح صفحة واحدة وخلاص','صفحة صغيرة وتكفي'],cup:['كوب واحد بس يكفي','اشرب كوب واحد وخلاص'],time:['مرة واحدة بس تكفي','مرة صغيرة وتكفي'],hour:['نام بدري عشر دقايق بس'],minute:['دقيقة واحدة بس تكفي','ابدأ بدقيقة وخلاص','دقيقة صغيرة وتكفي']};var a=m[u]||m.minute;return a[(i||0)%a.length];}
+function stepText(h,i){var u=h.target&&h.target.unit;var m={page:'صفحة واحدة',cup:'كوب واحد',time:'مرة واحدة',hour:'نام بدري عشر دقايق',minute:'دقيقة واحدة'};return m[u]||m.minute;}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var expanded=false;
 function arNum(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c];});}
 function stepBtn(h,hi,dn,se,lead){var on=dn.indexOf(h.id)>=0;
- return '<button type="button" class="step'+(lead?' lead':'')+(on?' done':'')+'" data-step="'+esc(h.id)+'" style="--habit:'+esc(h.hue)+'" aria-pressed="'+on+'"'+(se?' disabled':'')+'><span class="ck" aria-hidden="true">'+(on?'✓':'')+'</span><span><b><bdi>'+esc(h.n)+'</bdi></b><small>'+(on?'خلصت، برافو عليك':stepText(h,hi))+'</small></span><span class="sprout" aria-hidden="true">'+(on?'✿':'❀')+'</span></button>';}
+ return '<button type="button" class="step'+(lead?' lead':'')+(on?' done':'')+'" data-step="'+esc(h.id)+'" style="--habit:'+esc(h.hue)+'" aria-pressed="'+on+'"'+(se?' disabled':'')+'><span class="ck" aria-hidden="true">'+(on?'✓':'')+'</span><span><b><bdi>'+esc(h.n)+'</bdi></b><small>'+(on?'خلصت':stepText(h,hi))+'</small></span><span class="sprout" aria-hidden="true">'+(on?'✿':'❀')+'</span></button>';}
 function renderPanel(){
  var dn=done(),se=sealed(),habits=window.HABITS||[];
  var leadIdx=-1;
  for(var i=0;i<habits.length;i++){if(dn.indexOf(habits[i].id)<0){leadIdx=i;break;}}
  var rest=habits.map(function(h,hi){return {h:h,hi:hi};}).filter(function(x){return x.hi!==leadIdx;});
- panel.innerHTML='<div class="restcard"><h2>النهارده على مهلك</h2><p>'+(se?'اليوم اتختم، دي خطواتك زي ما هي.':(leadIdx<0?'خلصت خطواتك، الباقي مستني زي ما هو.':'خطوة صغيرة تكفي، والباقي مستني زي ما هو.'))+'</p></div>'
+ panel.innerHTML='<div class="restcard intro"><h2>النهارده على مهلك</h2><p>'+(se?'دي خطواتك زي ما اتختمت.':(leadIdx<0?'خطواتك خلصت النهارده.':'خطوة واحدة قدامك، والباقي مطوي تحت.'))+'</p></div>'
  +(leadIdx>=0?stepBtn(habits[leadIdx],leadIdx,dn,se,true):'')
- +(rest.length?'<button type="button" class="morebtn" aria-expanded="'+expanded+'">'+(expanded?'طي الباقي ⌃':'والباقي مستني ⌄')+'</button><div class="moresteps"'+(expanded?'':' hidden')+'>'+rest.map(function(x){return stepBtn(x.h,x.hi,dn,se,false);}).join('')+'</div>':'')
- +'<div class="restcard quiet"><h2>☾ وبعدها راحة</h2><p>الباقي يستنى لبكرة.</p></div>'
- +'<div class="lowlantern" aria-hidden="true"><svg viewBox="0 0 54 76" width="54" height="76"><circle cx="27" cy="7" r="4" fill="none" stroke="rgb(246 238 225/.55)" stroke-width="1.6"/><path d="M14 18h26l4 7H10z" fill="rgb(27 21 38/.55)" stroke="rgb(246 238 225/.5)" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 25h28l-3 34H16z" fill="rgb(242 211 138/.10)" stroke="rgb(246 238 225/.55)" stroke-width="1.6" stroke-linejoin="round"/><path d="M27 25v34M17 25l2 34M37 25l-2 34" stroke="rgb(246 238 225/.28)" stroke-width="1.2"/><ellipse cx="27" cy="44" rx="4.5" ry="8" fill="rgb(242 211 138/.92)"/><ellipse cx="27" cy="47" rx="2" ry="4" fill="rgb(255 252 240/.95)"/><path d="M14 59h26l3 7H11z" fill="rgb(27 21 38/.55)" stroke="rgb(246 238 225/.5)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>';
+ +(rest.length?'<button type="button" class="morebtn" aria-expanded="'+expanded+'">'+(expanded?'طي الباقي ⌃':'شوف الباقي ⌄')+'</button><div class="moresteps"'+(expanded?'':' hidden')+'>'+rest.map(function(x){return stepBtn(x.h,x.hi,dn,se,false);}).join('')+'</div>':'')
+ +'<div class="restcard quiet"><span class="restart" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M40 6a17 17 0 1 0 12 26A20 20 0 0 1 40 6z" fill="rgb(217 209 230/.85)"/><circle cx="52" cy="10" r="1.8" fill="rgb(246 238 225/.8)"/><circle cx="58" cy="22" r="1.3" fill="rgb(246 238 225/.6)"/><circle cx="46" cy="38" r="1.4" fill="rgb(246 238 225/.55)"/><path d="M4 44c10-5 22-6 34-3 8 2 16 2 22 0" fill="none" stroke="rgb(169 194 177/.55)" stroke-width="2" stroke-linecap="round"/></svg></span><span class="resttxt"><h2>وبعدها راحة</h2><p>اقفل على كده، مفيش حاجة تانية.</p></span></div>'
+ +'<div class="lowlantern" aria-hidden="true"><svg viewBox="0 0 54 76" width="54" height="76"><circle cx="27" cy="7" r="4" fill="none" stroke="rgb(246 238 225/.55)" stroke-width="1.6"/><path d="M14 18h26l4 7H10z" fill="rgb(27 21 38/.55)" stroke="rgb(246 238 225/.5)" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 25h28l-3 34H16z" fill="rgb(246 238 225/.07)" stroke="rgb(246 238 225/.55)" stroke-width="1.6" stroke-linejoin="round"/><path d="M27 25v34M17 25l2 34M37 25l-2 34" stroke="rgb(246 238 225/.28)" stroke-width="1.2"/><ellipse cx="27" cy="44" rx="4.5" ry="8" fill="rgb(246 238 225/.9)"/><ellipse cx="27" cy="47" rx="2" ry="4" fill="rgb(255 252 240/.95)"/><path d="M14 59h26l3 7H11z" fill="rgb(27 21 38/.55)" stroke="rgb(246 238 225/.5)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>';
  var mb=panel.querySelector('.morebtn');
  if(mb)mb.addEventListener('click',function(){expanded=!expanded;renderPanel();var b=panel.querySelector('.morebtn');if(b)b.focus();});
  panel.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){
@@ -4175,9 +4185,491 @@ function apply(v,save){
 document.documentElement.classList.add('energy-restore');
 apply(val,false);
 requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove('energy-restore');});});
-range.addEventListener('input',function(){apply(Number(range.value),true);});
+range.addEventListener('input',function(){if(sealed()){range.value=String(val);return;}apply(Number(range.value),true);});
 window.addEventListener('nightchange',function(){if(val===0)renderPanel();});
 window.__energy=function(){return val;};
 })();
-</script></body>
+</script>
+<style>
+/* sprint19: check-in (mood+energy), seasonal moon mark, garden beds */
+#r0 .checkin{position:absolute;inset-inline:16px;top:12px;z-index:45;pointer-events:none}
+#r0 .checkin .energy{inset-inline-end:0;top:0;pointer-events:auto}
+#r0 .moodstrip{position:absolute;inset-inline-start:0;top:72px;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:18px;background:rgb(var(--dp)/.18);border:1px solid rgb(var(--cr)/.06);backdrop-filter:blur(3px);color:rgb(var(--cr))}
+#r0 .moodlbl{display:flex;flex-direction:column;line-height:1.25;min-width:44px}
+#r0 .moodlbl b{font-size:13px;font-weight:600}
+#r0 .moodlbl output{font-size:11px;opacity:.82}
+#r0 .moodbtn{width:44px;height:44px;min-width:44px;border-radius:50%;border:1px solid rgb(var(--cr)/.22);background:rgb(var(--dp)/.28);color:rgb(var(--cr));display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color .15s linear,border-color .15s linear}
+#r0 .moodbtn svg{width:22px;height:22px;display:block}
+#r0 .moodbtn[aria-pressed="true"]{background:rgb(242 211 138/.22);border-color:rgb(242 211 138/.85);color:#F2D38A}
+#r0 .moodbtn:focus-visible{outline:2px solid #F2D38A;outline-offset:2px}
+#r0 .moodbtn:disabled{opacity:.55;cursor:default}
+@media (max-width:360px){#r0 .moodlbl b{display:none}#r0 .moodlbl{min-width:36px}#r0 .moodstrip{gap:4px;padding:6px 8px}}
+@media (min-width:700px){#r0 .checkin{inset-inline:40px}}
+#r0 .seasonmark{position:absolute;z-index:8;width:24px;height:24px;pointer-events:none}
+#r0 .seasonmark svg{width:24px;height:24px;display:block;overflow:visible}
+#r0 .seasonword{position:absolute;z-index:8;width:72px;text-align:center;font-size:11px;line-height:1.4;color:rgb(var(--cr)/.78);pointer-events:none}
+#r1 .habitfoot.beds{padding:10px 14px;justify-content:center}
+#r1 .bedswrap{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%}
+#r1 .bedshead{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+#r1 .bedshead b{font-size:15px}
+#r1 .bedshead span{font-size:11px;opacity:.75}
+#r1 .bedrow{display:flex;align-items:center;gap:8px;min-height:17px;padding:1px 2px;border-bottom:1px dashed rgb(203 181 151/.28)}
+#r1 .bedrow:last-child{border-bottom:0}
+#r1 .bedname{font-size:13px;min-width:64px}
+#r1 .beddots{display:flex;gap:3px;font-size:13px;line-height:1}
+#r1 .beddots i{font-style:normal;opacity:.38}
+#r1 .beddots i.on{opacity:1}
+#r1 .bedcount{margin-inline-start:auto;font-size:12px;opacity:.85;white-space:nowrap}
+#r1 .bedswrap #exportBtn{min-height:44px;min-width:44px}
+@media (prefers-reduced-motion:reduce){#r0 .moodbtn{transition:none}}
+
+/* sprint19-polish: legible season, labeled mood, one gold, 320 doors, low rebalance */
+/* top declutter: strip loses its container box, buttons carry labels */
+#r0 .moodstrip{top:68px;gap:6px;padding:0;background:none;border:0;backdrop-filter:none}
+#r0 .moodlbl{min-width:40px}
+#r0 .moodlbl output{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#r0 .moodbtn{width:56px;height:58px;min-width:56px;border-radius:18px;border-color:rgb(var(--cr)/.16);background:rgb(var(--dp)/.34);color:rgb(217 209 230/.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#r0 .moodbtn svg{width:20px;height:20px}
+#r0 .moodname{font-size:12px;line-height:1.35;font-weight:600}
+#r0 .moodbtn[aria-pressed="true"]{background:rgb(242 211 138/.16);border-color:rgb(242 211 138/.9);color:#F2D38A;box-shadow:inset 0 0 0 1px rgb(242 211 138/.35)}
+@media (max-width:360px){#r0 .moodlbl{display:none}#r0 .moodbtn{width:54px;min-width:54px}#r0 .moodstrip{gap:5px;padding:0}}
+/* seasonal mark legible: 40px with dark rim, word as pill */
+#r0 .seasonmark{width:40px;height:40px;filter:drop-shadow(0 1px 2px rgb(27 21 38/.65))}
+#r0 .seasonmark svg{width:40px;height:40px}
+#r0 .seasonword{width:56px;font-size:13px;font-weight:600;color:rgb(var(--cr));background:rgb(var(--dp)/.42);border:1px solid rgb(var(--cr)/.14);border-radius:999px;padding:1px 0;line-height:1.5}
+/* one primary gold focal (next habit plaque); other golds toned to plum/cream.
+   Gold remains only as: focal plaque fill + selected-mood ring + lantern flame. */
+#r0 .tasks .boardactions .gold,#r0 .tasks .boardactions .bqopen{background:linear-gradient(var(--b2t),var(--b2b));color:var(--cream);border-color:rgb(var(--cr)/.32);box-shadow:inset 0 1px 0 rgb(var(--cr)/.16),0 3px 6px rgb(var(--dp)/.35)}
+#r0 .tasks.ready .dayend::before{background:linear-gradient(var(--b2t),var(--b2b))}
+#home-1 #addHabitBtn{background:linear-gradient(var(--b2t),var(--b2b));color:var(--cream);border-color:rgb(var(--cr)/.32)}
+#r1 .bedswrap #exportBtn{border-color:rgb(var(--cr)/.28)}
+/* beds read as soil rows with state words, not counters */
+#r1 .bedrow{min-height:22px;padding:2px 6px 3px;border-bottom:0;border-radius:8px;background:linear-gradient(180deg,transparent 62%,rgb(27 21 38/.38) 63%,rgb(27 21 38/.5))}
+#r1 .beddots{font-size:16px;gap:4px}
+#r1 .beddots i.sprout{opacity:.85}
+#r1 .bedcount{font-size:12px;opacity:.9;white-space:nowrap}
+#r1 .bedname{min-width:0;white-space:nowrap}
+#r1 .bedswrap #exportBtn{min-width:96px;white-space:nowrap}
+/* 320: calendar / +عادة جديدة / habits-room share one row without overlap */
+@media (max-width:380px){
+ html.has-addchip #r0 .moon{left:12px;width:72px;padding:0 4px}
+ html.has-addchip #r0 .addghost{right:136px;width:92px}
+ html.has-addchip #r0 .roomdoor{right:12px;width:116px;padding:0 4px;font-size:13px}
+ html.has-addchip #r0 .roomdoor svg,#r0 .moon svg{width:18px;height:18px;flex-basis:18px}
+}
+/* low-energy rebalance: panel breathes lower, lantern larger and higher into the empty ground */
+#r0 .lowpanel{top:264px;gap:9px;min-height:calc(100svh - 264px)}
+#r0 .restcard{padding:10px 16px}
+html[data-energy="0"]:has(#r0 .moresteps:not([hidden])) .stage{height:max(100dvh,calc(606px + var(--low-n,5)*72px))!important}
+#r0 .lowlantern{width:64px;height:90px;bottom:27%}
+#r0 .lowlantern svg{width:64px;height:90px}
+@media (max-height:760px){#r0 .lowlantern{bottom:18%}}
+@media (min-width:700px){#r0 .lowpanel{top:352px;min-height:calc(100svh - 352px)}html[data-energy="0"]:has(#r0 .moresteps:not([hidden])) .stage{height:max(100dvh,calc(748px + var(--low-n,5)*72px))!important}}
+
+/* sprint19-polish2: season word with the date, five moon phases as one control,
+   legible beds, empty-tasks breathing, low ground filled on tall phones */
+/* season word: pill beside the date, clear of moon, rope (y146+) and threads */
+#r0 .seasonword{position:static;display:inline-flex;align-items:center;width:auto;margin-inline-start:8px;padding:0 9px;vertical-align:2px}
+/* mood: one segmented control, five labelled phases; مزاجك stays the group name */
+#r0 .moodstrip{top:62px;gap:1px;padding:3px;border-radius:20px;background:rgb(var(--dp)/.34);border:1px solid rgb(var(--cr)/.14);backdrop-filter:blur(3px)}
+#r0 .moodlbl{display:none}
+#r0 .moodbtn{width:48px;min-width:48px;height:58px;border-radius:16px;border-color:transparent;background:transparent}
+#r0 .moodbtn[aria-pressed="true"]{background:rgb(242 211 138/.16);border-color:rgb(242 211 138/.9)}
+@media (max-width:380px){#r0 .moodstrip{gap:0;padding:2px}#r0 .moodbtn{width:44px;min-width:44px;height:56px;border-radius:15px}#r0 .moodname{font-size:11.5px}}
+/* empty tasks: the duplicate title line goes, message lines get real leading */
+#r0:has(.emptymoment) .panelhead{display:none}
+#r0:has(.emptymoment) .tasks{padding:16px}
+#r0 .panelhead{height:28px;margin-bottom:8px}
+#r0 .panelhead h2{line-height:28px}
+#r0:has(.emptymoment) .boardmid{background:radial-gradient(ellipse 110% 46% at 50% 124%,rgb(27 21 38/.45) 62%,transparent 63%)}
+#r0 .emptymoment .mtext{display:flex;flex-direction:column;gap:6px}
+#r0:has(.emptymoment) .emptymoment .mtext b{font-size:20px;line-height:30px}
+#r0:has(.emptymoment) .emptymoment .mtext span{font-size:15px;line-height:24px}
+html:is([data-habits="7"],[data-habits="8"]) #r0:has(.emptymoment) .emptymoment .mtext{gap:4px}
+html:is([data-habits="7"],[data-habits="8"]) #r0:has(.emptymoment) .emptymoment .mtext b{font-size:19px;line-height:28px}
+html:is([data-habits="7"],[data-habits="8"]) #r0:has(.emptymoment) .emptymoment .mtext span{font-size:14.5px;line-height:23px}
+/* beds: full-width soil rows, state 14.5px, foot grows to contain every bed */
+html[data-habits] #home-1 .habitfoot.beds{height:auto;min-height:0;padding:12px 16px}
+#r1 .bedswrap{display:block;width:100%}
+#r1 .bedshead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#r1 .bedstitle{display:flex;flex-direction:column;gap:1px;min-width:0}
+#r1 .bedshead b{font-size:16px;line-height:1.45}
+#r1 .bedshead span{font-size:12.5px;line-height:1.5;opacity:.8}
+#r1 .bedshead #exportBtn{margin-inline-start:auto;min-width:96px;min-height:44px;white-space:nowrap}
+#r1 .bedrow{min-height:34px;padding:4px 8px;gap:10px}
+#r1 .bedname{font-size:15px;line-height:1.5;min-width:76px}
+#r1 .beddots{flex:1;min-width:0;overflow:hidden;font-size:19px;gap:5px}
+#r1 .beddots i{flex:0 0 auto}
+#r1 .bedcount{font-size:14.5px;line-height:1.5;opacity:.95}
+@media (max-width:380px){#r1 .bedname{min-width:64px;font-size:14.5px}#r1 .bedcount{font-size:14px}#r1 .bedshead #exportBtn{min-width:88px}}
+/* 320: the 6-habit door-row add chip must not move the 5/7 grid ghost slot */
+@media (max-width:380px){
+ html:is([data-habits="5"],[data-habits="7"]) #r0 .addghost{right:auto;left:16px}
+ html[data-habits="5"] #r0 .addghost{width:calc((100% - 48px)/3)}
+ html[data-habits="7"] #r0 .addghost{width:min(84px,calc((100% - 56px)/4))}
+}
+/* low energy on tall phones: content spreads, lantern grounds on the hills.
+   Short heights keep the compact rhythm so nothing overflows at 660/700. */
+@media (min-height:761px) and (max-width:699px){
+ #r0 .lowpanel{gap:12px}
+ #r0 .restcard{padding:16px 18px}
+ #r0 .restcard h2{font-size:19px;line-height:1.45}
+ #r0 .restcard p{font-size:15px;line-height:1.7}
+ #r0 .step.lead{min-height:92px;padding:14px 18px}
+ #r0 .step.lead b{font-size:19px}
+ #r0 .step small{font-size:14px}
+ #r0 .morebtn{min-height:52px;font-size:15px}
+ /* expanded list goes back to compact density so the stage formula still grounds it */
+ #r0 .lowpanel:has(.moresteps:not([hidden])){gap:7px}
+ #r0 .lowpanel:has(.moresteps:not([hidden])) .restcard{padding:10px 16px}
+ #r0 .lowpanel:has(.moresteps:not([hidden])) .restcard h2{font-size:17px}
+ #r0 .lowpanel:has(.moresteps:not([hidden])) .restcard p{font-size:13.5px;line-height:1.6}
+ #r0 .lowpanel:has(.moresteps:not([hidden])) .step.lead{min-height:76px;padding:10px 16px}
+ #r0 .lowpanel:has(.moresteps:not([hidden])) .morebtn{min-height:44px}
+ #r0 .lowlantern{width:72px;height:102px;bottom:19%}
+ #r0 .lowlantern svg{width:72px;height:102px}
+}
+
+/* sprint19-polish3: declutter top, tasks ground line, low gold step + closing, mood icons */
+/* top third: energy box loses its frame, labels quieter; mood strip lighter and lower */
+#r0 .energy{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+#r0 .energy .elab,#r0 .energy .eends{opacity:.72}
+#r0 .moodstrip{top:66px;background:rgb(var(--dp)/.22);border-color:rgb(var(--cr)/.09)}
+#r0 .moodbtn{height:54px}
+#r0 .moodbtn svg{width:24px;height:24px}
+@media (max-width:380px){#r0 .moodstrip{top:64px}#r0 .moodbtn{height:52px}}
+/* tasks card: ground line reads as a hill edge with sprouts, not a faint dotted rule */
+#r0 .tasks .boardmid{background:
+ radial-gradient(circle 3px at 18% 82%,rgb(232 201 138/.85) 98%,transparent),
+ radial-gradient(circle 3px at 50% 76%,rgb(197 161 157/.8) 98%,transparent),
+ radial-gradient(circle 3px at 82% 82%,rgb(169 194 177/.8) 98%,transparent),
+ radial-gradient(ellipse 120% 52% at 50% 126%,rgb(27 21 38/.62) 62%,transparent 63%)}
+#r0:has(.emptymoment) .boardmid{background:
+ radial-gradient(circle 3px at 18% 84%,rgb(232 201 138/.8) 98%,transparent),
+ radial-gradient(circle 3px at 82% 84%,rgb(169 194 177/.75) 98%,transparent),
+ radial-gradient(ellipse 120% 52% at 50% 126%,rgb(27 21 38/.55) 62%,transparent 63%)}
+/* low: lead step carries the one gold; rest card closes the day with a gold edge */
+#r0 .step.lead{border-color:rgb(242 211 138/.75);background:color-mix(in oklch,#e8c98a 30%,rgb(var(--dp)/.9));box-shadow:inset 0 0 0 1px rgb(242 211 138/.25),0 6px 18px -10px rgb(242 211 138/.45)}
+#r0 .step.lead .ck{border-color:#F2D38A}
+#r0 .restcard.quiet{border-color:rgb(242 211 138/.4);border-inline-start:3px solid rgb(242 211 138/.8)}
+#r0 .restcard h2{color:#F2D38A}
+
+/* sprint19-polish4: blind fixes — top boxes gone, one gold in low, finished
+   tasks ground, rest card occupied, eclipse vs crescent mood */
+/* top third: no containers left up there — mood floats like energy, season is
+   a word in the date line, slider words quieter than the greeting */
+#r0 .moodstrip{top:68px;padding:0;background:transparent;border:0;backdrop-filter:none}
+#r0 .moodbtn{height:50px;background:rgb(var(--dp)/.12)}
+#r0 .seasonword{background:transparent;border:0;padding:0 2px;color:rgb(var(--cr)/.74);font-weight:500}
+#r0 .seasonword{margin-inline-start:10px}
+#r0 .energy label{opacity:1}
+#r0 .energy label span{opacity:.62}
+#r0 .energy .ends{opacity:.55}
+@media (max-width:380px){#r0 .moodstrip{top:66px}#r0 .moodbtn{height:50px}}
+/* tasks ground: the empty strip is a finished hill — sprouts on stems standing
+   on a lit hill edge, filling whatever height the card leaves */
+#r0 .tasks .boardmid{background:none}
+#r0 .tasks:not(.many):not(.open) .boardmid{flex:1 1 auto;height:auto;min-height:0}
+@media(max-width:699px){#r0 .boardmid:has(.idleclips) .trowwrap,#r0 .boardmid:has(.idleclips) .trow{height:56px;flex-basis:56px}}
+#r0 .idleclips{opacity:1;background:
+ radial-gradient(circle 4px at 18% 34%,rgb(232 201 138/.9) 98%,transparent),
+ radial-gradient(circle 4px at 50% 16%,rgb(197 161 157/.85) 98%,transparent),
+ radial-gradient(circle 4px at 82% 34%,rgb(169 194 177/.85) 98%,transparent),
+ radial-gradient(ellipse 7px 3px at calc(18% + 6px) 52%,rgb(127 163 111/.75) 98%,transparent),
+ radial-gradient(ellipse 7px 3px at calc(50% - 6px) 38%,rgb(127 163 111/.75) 98%,transparent),
+ radial-gradient(ellipse 7px 3px at calc(82% + 6px) 52%,rgb(127 163 111/.75) 98%,transparent),
+ linear-gradient(rgb(127 163 111/.8),rgb(127 163 111/.8)),
+ linear-gradient(rgb(127 163 111/.8),rgb(127 163 111/.8)),
+ linear-gradient(rgb(127 163 111/.8),rgb(127 163 111/.8)),
+ radial-gradient(ellipse 125% 95% at 50% 122%,rgb(246 238 225/.16) 62%,transparent 63%),
+ radial-gradient(ellipse 125% 95% at 50% 126%,rgb(27 21 38/.66) 62%,transparent 63%);
+ background-size:auto,auto,auto,auto,auto,auto,2px 58%,2px 74%,2px 58%,auto,auto;
+ background-position:0 0,0 0,0 0,0 0,0 0,0 0,18% 100%,50% 100%,82% 100%,0 0,0 0;
+ background-repeat:no-repeat}
+#r0:has(.emptymoment) .boardmid{background:radial-gradient(ellipse 120% 52% at 50% 130%,rgb(27 21 38/.4) 62%,transparent 63%)}
+/* low: ONE focal gold — the lead step. Intro is plain text, rest closes in
+   cream/lavender with its crescent art filling the empty side */
+#r0 .restcard.intro{background:transparent;border:0;padding:2px 4px 0}
+#r0 .restcard h2{color:rgb(var(--cr))}
+#r0 .restcard.quiet{border:1px dashed rgb(217 209 230/.4);border-inline-start:1px dashed rgb(217 209 230/.4);display:flex;align-items:center;gap:14px;padding:12px 16px}
+#r0 .restcard.quiet p{font-size:14.5px;line-height:1.55}
+#r0 .restart{flex:0 0 56px;display:grid;place-items:center;order:2;margin-inline-start:auto}
+#r0 .restart svg{width:56px;height:48px;display:block}
+#r0 .resttxt{min-width:0}
+#r0 .step.lead{background:color-mix(in oklch,#e8c98a 20%,rgb(var(--dp)/.9))}
+#r0 .step.lead .sprout{color:rgb(217 209 230/.8)}
+#r0 .lowpanel:has(.moresteps:not([hidden])) .restart{display:none}
+#r0 .lowpanel{gap:10px}
+#r0 .restcard.quiet{padding-top:10px;padding-bottom:10px}
+/* sprint19-polish5: blind fixes — lit hanging lanterns, stronger low gold,
+   readable mood words, no-guilt task count, living rest card, calmer top */
+#r0 .moodlbl b{display:none}
+#r0 .moodlbl{min-width:0}
+#r0 .moodlbl output{font-size:10.5px;opacity:.55}
+#r0 .energy .ends{font-size:10px;opacity:.42}
+#r0 .greet .date{opacity:.78}
+#r0 .lg{--o:.72}
+#r0 .lg:not(.done) .flame{opacity:.55;transform:scale(.92)}
+#r0 .lg .lit{opacity:.72}
+#r0 .lg.done{--o:1}
+#r0 .lg.done .flame{opacity:.95}
+#r0 .lg .bloom{opacity:.8}
+#r0 .moodname{font-size:13.5px;font-weight:700;color:rgb(var(--cr));line-height:1.3}
+#r0 .moodbtn svg{width:20px;height:20px}
+#r0 .moodbtn{height:52px;background:rgb(var(--dp)/.20)}
+#r0 .tasks{background:rgb(var(--dp)/.55)}
+#taskMeta .tcount{border:0;background:transparent;padding:0 2px;font-size:12.5px;color:rgb(var(--cr)/.72)}
+#r0 .step.lead{border:2px solid rgb(242 211 138/.95);background:color-mix(in oklch,#e8c98a 34%,rgb(var(--dp)/.92));box-shadow:0 0 0 1px rgb(242 211 138/.25),0 6px 18px rgb(242 211 138/.14)}
+#r0 .step.lead b{color:#F6E3B4}
+#r0 .lowlantern{opacity:.62}
+#r0 .lowlantern::before{opacity:.55}
+#r0 .restcard.quiet{border:1px solid rgb(217 209 230/.55);border-inline-start:3px solid rgb(217 209 230/.8);background:linear-gradient(180deg,rgb(var(--dp)/.94),rgb(var(--dp)/.82));color:rgb(var(--cr))}
+#r0 .restcard.quiet h2{color:rgb(var(--cr));opacity:1}
+#r0 .restcard.quiet p{opacity:.92}
+#r0 .restart{filter:drop-shadow(0 0 10px rgb(246 238 225/.35))}
+@media (max-width:380px){#r0 .moodname{font-size:12.5px}#r0 .moodbtn{height:50px}}
+/* polish5b after blind: lantern glass actually glows, rest warm, garden lantern alive */
+#r0 .lg .panel{fill:rgb(242 201 138/.30)}
+#r0 .lg.done .panel{fill:rgb(242 211 138/.55)}
+#r0 .lg .bloom{opacity:1}
+#r0 .lg:not(.done) .flame{opacity:.85}
+#r0 .lowlantern{opacity:.9}
+#r0 .restcard.quiet{background:linear-gradient(180deg,rgb(74 58 96/.95),rgb(52 40 74/.92));border-color:rgb(217 209 230/.75)}
+#r0 .restart{filter:drop-shadow(0 0 14px rgb(246 238 225/.55))}
+
+</style>
+<script>
+(function(){
+var home=document.getElementById('home-0'); if(!home) return;
+var d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function sealed(){try{return localStorage.getItem('night.sealed.'+day)!=null;}catch(e){return false;}}
+function arNum(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c];});}
+
+/* ---- one quick check-in: mood moons beside the existing energy slider ---- */
+var energy=home.querySelector('.energy');
+var checkin=document.createElement('section');checkin.className='checkin';
+checkin.setAttribute('aria-label','تسجيل سريع: مزاجك وطاقتك');
+home.appendChild(checkin);
+if(energy)checkin.appendChild(energy);
+var MOODS=[['heavy','تقيل','<circle cx="12" cy="12" r="8" fill="rgb(var(--dp))" stroke="currentColor" stroke-width="1.6"/><path d="M6 19.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>'],
+['low','تعبان','<path d="M13.2 3.6a8.6 8.6 0 1 0 5.4 14.6A11 11 0 0 1 13.2 3.6z" fill="currentColor" opacity=".95"/>'],
+['calm','هادي','<path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/>'],
+['good','رايق','<circle cx="12" cy="12" r="8" fill="currentColor"/><circle cx="6.6" cy="12" r="6.6" fill="rgb(var(--dp))" opacity=".92"/>'],
+['bright','منوّر','<circle cx="12" cy="12" r="7.5" fill="currentColor"/><circle cx="9.5" cy="10" r="1.3" fill="rgb(var(--dp))" opacity=".35"/><circle cx="14" cy="14.5" r="1" fill="rgb(var(--dp))" opacity=".3"/>']];
+var moodKey='night.mood.'+day,mood=null;
+try{var mv=JSON.parse(localStorage.getItem(moodKey));if(MOODS.some(function(m){return m[0]===mv;}))mood=mv;}catch(e){}
+var strip=document.createElement('div');strip.className='moodstrip';
+strip.setAttribute('role','group');strip.setAttribute('aria-label','مزاجك النهارده');
+strip.innerHTML='<span class="moodlbl"><b>مزاجك</b><output id="moodOut" aria-live="polite"></output></span>'
+ +MOODS.map(function(m){return '<button type="button" class="moodbtn" data-mood="'+m[0]+'" aria-pressed="false" aria-label="مزاج '+m[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+m[2]+'</svg><span class="moodname" aria-hidden="true">'+m[1]+'</span></button>';}).join('');
+checkin.appendChild(strip);
+function paintMood(){
+ var se=sealed(),label='اختار';
+ MOODS.forEach(function(m){if(m[0]===mood)label=m[1];});
+ strip.querySelectorAll('.moodbtn').forEach(function(b){
+  b.setAttribute('aria-pressed',String(b.getAttribute('data-mood')===mood));
+  b.disabled=se;
+ });
+ var out=strip.querySelector('#moodOut');
+ out.textContent=se&&mood?label+' · مختوم':label;
+ strip.setAttribute('aria-label',se?'مزاجك النهارده — اليوم مختوم، للقراءة بس':'مزاجك النهارده');
+}
+strip.querySelectorAll('.moodbtn').forEach(function(b){
+ b.addEventListener('click',function(){
+  if(sealed())return;
+  var v=b.getAttribute('data-mood');mood=(mood===v)?null:v;
+  try{if(mood)localStorage.setItem(moodKey,JSON.stringify(mood));else localStorage.removeItem(moodKey);}catch(e){if(window.__quotaWarn)window.__quotaWarn();}
+  paintMood();
+ });
+});
+paintMood();
+window.__mood=function(){return mood;};
+
+/* ---- one seasonal element: a mark on the moon + its word, by date ---- */
+var SEASONS={winter:['شتا','<path d="M3 15a9 7 0 0 1 18 0z" fill="rgb(246 238 225/.95)"/><circle cx="7" cy="19" r="1.4" fill="rgb(246 238 225/.9)"/><circle cx="13" cy="20.5" r="1.2" fill="rgb(246 238 225/.8)"/><circle cx="18" cy="18.5" r="1.1" fill="rgb(246 238 225/.75)"/>'],
+spring:['ربيع','<g fill="rgb(242 183 200/.95)"><circle cx="12" cy="6" r="3.4"/><circle cx="6.4" cy="10.5" r="3.4"/><circle cx="17.6" cy="10.5" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/></g><circle cx="12" cy="11.6" r="2.6" fill="#F2D38A"/>'],
+summer:['صيف','<circle cx="12" cy="12" r="5" fill="#F2D38A"/><g stroke="#F2D38A" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g>'],
+autumn:['خريف','<path d="M18.5 4.5C11 5 5.8 9.6 5.2 17.8c8.2-.6 12.8-5.8 13.3-13.3z" fill="rgb(232 176 106/.95)"/><path d="M6 18C9 13.5 13 9.5 17.5 6" fill="none" stroke="rgb(120 72 30/.65)" stroke-width="1.4" stroke-linecap="round"/>']};
+var mark=document.createElement('div');mark.className='seasonmark';mark.setAttribute('aria-hidden','true');
+var word=document.createElement('span');word.className='seasonword';word.setAttribute('aria-hidden','true');
+home.appendChild(mark);
+function paintSeason(){
+ var se=document.documentElement.dataset.season;
+ if(!SEASONS[se])se='winter';
+ mark.dataset.season=se;
+ mark.innerHTML='<svg viewBox="0 0 24 24">'+SEASONS[se][1]+'</svg>';
+ word.textContent=SEASONS[se][0];
+ var disc=home.querySelector('.moondisc');
+ if(disc){
+  var hr=home.getBoundingClientRect(),r=disc.getBoundingClientRect();
+  var ml=se==='winter'?r.left-hr.left+(r.width-40)/2:Math.max(2,Math.min(hr.width-42,r.right-hr.left-30));
+  mark.style.left=ml+'px';mark.style.top=Math.max(2,r.top-hr.top-(se==='winter'?13:16))+'px';
+  var dateEl=document.getElementById('dateLine-0');
+  if(dateEl&&word.parentNode!==dateEl)dateEl.appendChild(word);
+ }
+}
+paintSeason();
+window.addEventListener('resize',paintSeason);
+window.addEventListener('load',function(){setTimeout(paintSeason,120);});
+setTimeout(paintSeason,350);
+
+/* ---- life areas as garden beds, each counted on its own, no percentage ---- */
+var foot=document.querySelector('#home-1 .habitfoot');
+function areaOf(h){
+ if(h&&['body','mind','soul','care'].indexOf(h.area)>=0)return h.area;
+ var t=((h.id||'')+' '+(h.n||'')).toLowerCase();
+ if(/sport|sleep|walk|water|رياضة|نوم|مشي|ماء|مية|جري|تمرين/.test(t))return 'body';
+ if(/study|read|write|مذاكرة|قراءة|كتابة|دراسة|كتاب|لغة/.test(t))return 'mind';
+ if(/قرآن|صلاة|ذكر|دعاء|quran|pray/.test(t))return 'soul';
+ return 'care';
+}
+var AREAS=[['body','حوض الجسم'],['mind','حوض العقل'],['soul','حوض الروح'],['care','حوض العناية']];
+function doneIds(){
+ try{
+  var se=JSON.parse(localStorage.getItem('night.sealed.'+day)||'null');
+  if(se&&Array.isArray(se.habits))return se.habits;
+  var a=JSON.parse(localStorage.getItem('night.habits.'+day)||'[]');
+  return Array.isArray(a)?a:[];
+ }catch(e){return[];}
+}
+function paintBeds(){
+ if(!foot)return;
+ var habits=window.HABITS||[],done=doneIds(),water=0;
+ try{water=Number(JSON.parse(localStorage.getItem('night.water.'+day)||'0'))||0;}catch(e){}
+ var beds={};
+ habits.forEach(function(h){
+  var a=areaOf(h);(beds[a]=beds[a]||[]).push({hue:h.hue,on:done.indexOf(h.id)>=0});
+ });
+ (beds.body=beds.body||[]).push({hue:'#98B5C1',on:water>=8,sprout:water>0&&water<8});
+ var rows=AREAS.filter(function(a){return beds[a[0]]&&beds[a[0]].length;}).map(function(a){
+  var items=beds[a[0]],on=items.filter(function(x){return x.on;}).length;
+  var dots=items.map(function(x){return '<i class="'+(x.on?'on':x.sprout?'sprout':'')+'" style="color:'+x.hue+'" aria-hidden="true">'+(x.on?'✿':'❀')+'</i>';}).join('');
+  var state=on===items.length?'مزهر كله':on>0?'ورد فتح وبراعم':'براعم مستنية السقي';
+  return '<div class="bedrow" role="listitem" aria-label="'+a[1]+': '+state+'"><span class="bedname">'+a[1]+'</span><span class="beddots">'+dots+'</span><span class="bedcount">'+state+'</span></div>';
+ }).join('');
+ var ex=document.getElementById('exportBtn');
+ foot.classList.add('beds');
+ foot.setAttribute('aria-label','أحواض مجالات الحياة ونسخة احتياطية');
+ foot.innerHTML='<div class="bedswrap"><div class="bedshead"><div class="bedstitle"><b>أحواض حديقتك</b><span>غيّر حوض أي عادة من تعديلها</span></div></div><div role="list" aria-label="أحواض مجالات الحياة">'+rows+'</div></div>';
+ if(ex){ex.textContent='تصدير نسخة';foot.querySelector('.bedshead').appendChild(ex);}
+}
+paintBeds();
+
+function syncAll(){paintMood();paintSeason();paintBeds();}
+window.addEventListener('nightchange',function(){setTimeout(syncAll,60);});
+if(window.MutationObserver)new MutationObserver(function(){syncAll();})
+ .observe(document.documentElement,{attributes:true,attributeFilter:['class','data-season','data-habits','data-energy']});
+})();
+</script>
+
+<style>
+/* sprint19-polish6: one check-in pill (mood+energy), low scene, light one-task */
+/* (1) one gesture: one glass pill, mood moons on top, energy slider as its
+   base row under a hairline. Top-left corner is freed; greeting/date breathe.
+   Both data points unchanged: same keys, same controls, sealed read-only. */
+#r0 .checkin{top:76px}
+#r0 .checkin::before{content:'';position:absolute;inset-inline-start:-6px;top:-4px;width:256px;height:86px;border-radius:22px;background:rgb(var(--dp)/.34);border:1px solid rgb(var(--cr)/.13);backdrop-filter:blur(3px);pointer-events:none}
+#r0 .moodstrip{top:0;gap:1px}
+#r0 .moodbtn{height:48px;background:transparent;border-color:transparent}
+#r0 .moodbtn svg{width:18px;height:18px}
+#r0 .moodbtn[aria-pressed="true"]{background:rgb(242 211 138/.16);border-color:rgb(242 211 138/.9)}
+#r0 .checkin .energy{position:absolute;inset-inline-start:0;top:50px;width:244px;padding:2px 10px 0;display:flex;align-items:center;gap:8px;border-top:1px solid rgb(var(--cr)/.12);background:transparent!important}
+#r0 .energy label{display:flex;align-items:baseline;gap:5px;font-size:12px;line-height:1.4;white-space:nowrap}
+#r0 .energy label span{opacity:.72}
+#r0 .energy output{font-weight:700;opacity:.96}
+#r0 .energy input{flex:1 1 auto;width:auto;height:44px;margin:-9px 0}
+#r0 .energy .ends{display:none!important}
+#r0 .checkin.sealed .energy output::after{content:' · مختوم';font-weight:400;opacity:.75}
+#r0 .energy input:disabled{opacity:.55;cursor:default}
+@media (max-width:380px){
+ #r0 .checkin::before{width:232px}
+ #r0 .moodbtn{height:48px}
+ #r0 .checkin .energy{width:224px;padding-inline:8px}
+ #r0 .energy label{font-size:11.5px;gap:4px}
+}
+@media (min-width:700px){#r0 .checkin{top:118px}}
+/* (2) low-energy bottom: a calm garden scene fills the empty ground —
+   hills, pines, a path to the lantern, muted sprouts. No text, no gold:
+   the lead step stays the one focal. Fades out when steps expand. */
+#r0 .lowpanel::before{content:'';position:absolute;left:50%;bottom:0;translate:-50% 0;width:100vw;height:min(42svh,330px);z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20390%20300%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%0A%3Cg%20fill%3D%27%23f6eee1%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2734%27%20r%3D%271.5%27%20opacity%3D%27.45%27%2F%3E%3Ccircle%20cx%3D%2778%27%20cy%3D%2718%27%20r%3D%271.1%27%20opacity%3D%27.35%27%2F%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%2742%27%20r%3D%271.4%27%20opacity%3D%27.4%27%2F%3E%3Ccircle%20cx%3D%27196%27%20cy%3D%2722%27%20r%3D%271.1%27%20opacity%3D%27.35%27%2F%3E%3Ccircle%20cx%3D%27258%27%20cy%3D%2740%27%20r%3D%271.5%27%20opacity%3D%27.45%27%2F%3E%3Ccircle%20cx%3D%27318%27%20cy%3D%2720%27%20r%3D%271.1%27%20opacity%3D%27.35%27%2F%3E%3Ccircle%20cx%3D%27362%27%20cy%3D%2748%27%20r%3D%271.4%27%20opacity%3D%27.4%27%2F%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%2774%27%20r%3D%271.1%27%20opacity%3D%27.3%27%2F%3E%3Ccircle%20cx%3D%27338%27%20cy%3D%2782%27%20r%3D%271.1%27%20opacity%3D%27.3%27%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%27M0%20168%20Q90%20128%20195%20152%20Q300%20176%20390%20140%20L390%20300%20L0%20300%20Z%27%20fill%3D%27%23625282%27%20opacity%3D%27.30%27%2F%3E%0A%3Cg%20fill%3D%27%232a2142%27%20opacity%3D%27.5%27%3E%3Cpath%20d%3D%27M38%20174%20l10-32%2010%2032%20z%27%2F%3E%3Cpath%20d%3D%27M62%20180%20l8-24%208%2024%20z%27%2F%3E%3Cpath%20d%3D%27M320%20172%20l10-34%2010%2034%20z%27%2F%3E%3Cpath%20d%3D%27M346%20180%20l8-23%208%2023%20z%27%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%27M0%20214%20Q110%20176%20220%20200%20Q320%20222%20390%20196%20L390%20300%20L0%20300%20Z%27%20fill%3D%27%234e3f6a%27%20opacity%3D%27.5%27%2F%3E%0A%3Cg%20fill%3D%27%23241c38%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M20%20230%20l12-38%2012%2038%20z%27%2F%3E%3Cpath%20d%3D%27M50%20236%20l9-27%209%2027%20z%27%2F%3E%3Cpath%20d%3D%27M338%20232%20l12-40%2012%2040%20z%27%2F%3E%3Cpath%20d%3D%27M366%20238%20l9-27%209%2027%20z%27%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%27M0%20262%20Q130%20228%20260%20250%20Q340%20262%20390%20248%20L390%20300%20L0%20300%20Z%27%20fill%3D%27%23382c52%27%20opacity%3D%27.88%27%2F%3E%0A%3Cpath%20d%3D%27M180%20300%20Q190%20274%20193%20254%20Q194%20244%20195%20238%20Q196%20244%20198%20254%20Q202%20276%20212%20300%20Z%27%20fill%3D%27%23d9d1e6%27%20opacity%3D%27.10%27%2F%3E%0A%3Cg%20stroke%3D%27%237fa36f%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20opacity%3D%27.8%27%3E%3Cpath%20d%3D%27M86%20270%20v-11%27%2F%3E%3Cpath%20d%3D%27M128%20282%20v-10%27%2F%3E%3Cpath%20d%3D%27M268%20280%20v-10%27%2F%3E%3Cpath%20d%3D%27M306%20268%20v-9%27%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%27%237fa36f%27%20opacity%3D%27.65%27%3E%3Cellipse%20cx%3D%2781%27%20cy%3D%27264%27%20rx%3D%275%27%20ry%3D%272.4%27%20transform%3D%27rotate%28-24%2081%20264%29%27%2F%3E%3Cellipse%20cx%3D%27133%27%20cy%3D%27276%27%20rx%3D%274.6%27%20ry%3D%272.2%27%20transform%3D%27rotate%2822%20133%20276%29%27%2F%3E%3Cellipse%20cx%3D%27263%27%20cy%3D%27274%27%20rx%3D%274.8%27%20ry%3D%272.3%27%20transform%3D%27rotate%28-22%20263%20274%29%27%2F%3E%3Cellipse%20cx%3D%27311%27%20cy%3D%27262%27%20rx%3D%274.4%27%20ry%3D%272.1%27%20transform%3D%27rotate%2824%20311%20262%29%27%2F%3E%3C%2Fg%3E%0A%3Cg%3E%3Ccircle%20cx%3D%2786%27%20cy%3D%27256%27%20r%3D%273.2%27%20fill%3D%27%23c5a19d%27%20opacity%3D%27.75%27%2F%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%27269%27%20r%3D%272.8%27%20fill%3D%27%23a9c2b1%27%20opacity%3D%27.75%27%2F%3E%3Ccircle%20cx%3D%27268%27%20cy%3D%27267%27%20r%3D%273%27%20fill%3D%27%23d9d1e6%27%20opacity%3D%27.7%27%2F%3E%3Ccircle%20cx%3D%27306%27%20cy%3D%27256%27%20r%3D%272.7%27%20fill%3D%27%23c5a19d%27%20opacity%3D%27.7%27%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E") center bottom/cover no-repeat;transition:opacity .25s var(--eo,ease)}
+#r0 .lowpanel>*{position:relative;z-index:1}
+#r0 .lowpanel>.lowlantern{position:absolute;z-index:1}
+#r0 .lowpanel:has(.moresteps:not([hidden]))::before{opacity:0}
+@media (max-height:760px){#r0 .lowpanel::before{height:min(38svh,270px)}}
+@media (prefers-reduced-motion:reduce){#r0 .lowpanel::before{transition:opacity .15s linear}}
+/* (3) one task: the card frame goes, geometry stays. The task row is the
+   only surface; title, count and actions quieten to outline/text. */
+#r0 .tasks:has(.idleclips){background:transparent;border-color:transparent;box-shadow:none}
+#r0 .tasks:has(.idleclips) .panelhead h2{font-size:18px;opacity:.92}
+#r0 .tasks:has(.idleclips) .trow{background:rgb(var(--dp)/.42)}
+#r0 .tasks:has(.idleclips) .boardactions .gold,#r0 .tasks:has(.idleclips) .boardactions .sec,#r0 .tasks:has(.idleclips) .boardactions .dayend,#r0 .tasks:has(.idleclips) .boardactions .emptyadd{background:transparent;border:1px solid rgb(var(--cr)/.24);box-shadow:none}
+</style>
+<script>
+(function(){
+var home=document.getElementById('home-0');if(!home)return;
+var checkin=home.querySelector('.checkin'),range=document.getElementById('energyRange');
+if(!checkin||!range)return;
+checkin.setAttribute('aria-label','إزيك النهارده؟ مزاجك وطاقتك');
+var d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function sync(){
+ var se=false;try{se=localStorage.getItem('night.sealed.'+day)!=null;}catch(e){}
+ range.disabled=se;checkin.classList.toggle('sealed',se);
+}
+sync();
+window.addEventListener('nightchange',function(){setTimeout(sync,80);});
+if(window.MutationObserver)new MutationObserver(sync)
+ .observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<style>
+/* sprint19-polish6 cycle3: beds screen + blind-review details */
+/* plant leaves clear the care/target line; streak badge clear of the stem */
+#r1 .card .plant{width:40px;height:52px;bottom:14px;inset-inline-end:10px}
+#r1 .card .streak{inset-inline-start:10px}
+/* beds: 2x2 soil grid on a solid card, anchored to the room bottom so
+   four beds fit the 844 screen whole instead of clipping past it */
+html[data-habits] #home-1 .room-actions{margin-top:14px;padding-bottom:0}
+html[data-habits] #home-1 .carebtn{height:76px;min-height:76px}
+#home-1 .habitfoot.beds{background:linear-gradient(180deg,rgb(52 42 74/.94),rgb(43 33 64/.96));border:1px solid rgb(var(--cr)/.14);padding:12px 14px}
+#r1 .bedswrap>div[role="list"]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#r1 .bedrow{flex-wrap:wrap;min-height:46px;padding:4px 8px;gap:0 8px;align-content:center}
+#r1 .bedname{line-height:20px}
+#r1 .bedcount{line-height:20px}
+#r1 .bedname{min-width:0}
+#r1 .beddots{flex:0 0 auto}
+#r1 .bedcount{flex:1 0 100%;margin-inline-start:0}
+@media (max-width:699px){html[data-habits] #home-1 .habitfoot.beds{margin-top:14px;margin-bottom:16px}}
+/* عادة جديدة: heavier UI weight so the عا glyph reads as عادة, not علاة */
+#r0 .addghost .gname{font-weight:600;font-size:14px}
+/* chip mode: flower svg was flex-squeezed to a blob beside the +; the
+   + carries it. Tile mode (5/7 habits) keeps the flower above the name. */
+html:not([data-habits="5"]):not([data-habits="7"]) #r0 .addghost svg{display:none}
+/* journal ruled lines stop well clear of the sub text */
+#r0 .jrncard .jlines{width:32px;opacity:.8}
+/* 320 low: smaller crescent art + balanced wrap, no orphan «تانية.» */
+#r0 .restcard.quiet p{text-wrap:balance}
+@media (max-width:380px){
+ #r0 .restart{flex-basis:42px}
+ #r0 .restart svg{width:42px;height:36px}
+ #r0 .restcard.quiet{gap:10px}
+ #r0 .restcard.quiet p{font-size:14px}
+}
+</style>
+<style>
+/* sprint19-polish6 cycle4: blind-review beds details, final small fix */
+/* bed state: its own dark soil strip, text centred in it both ways
+   (was half over the row gradient's dark half, start-aligned) */
+#r1 .bedrow{background:none;padding:2px 6px;gap:2px 8px;align-content:center}
+#r1 .bedshead{margin-bottom:14px}
+#r1 .bedswrap:has(.bedrow:nth-child(3)) .bedshead{margin-bottom:8px}
+#r1 .bedcount{text-align:center;line-height:18px;padding:1px 6px 2px;border-radius:8px;background:linear-gradient(180deg,rgb(27 21 38/.38),rgb(27 21 38/.5))}
+/* seed cards: no empty streak capsule when there is no streak yet */
+#r1 .card .streak:empty{display:none}
+/* seed glow: ellipse that fades out inside the 40px plant box
+   (circle 36px was clipped by the box sides into hard square edges);
+   soil shadow kept under it */
+#r1 .card .plant[data-stage="0"]{background:radial-gradient(ellipse 19px 26px at 50% 70%,color-mix(in oklab,var(--habit) 34%,transparent),transparent 70%),radial-gradient(ellipse 42px 9px at 50% 97%,rgb(27 21 38/.42) 55%,transparent 72%) no-repeat bottom/100% 13px}
+</style>
+</body>
 </html>
