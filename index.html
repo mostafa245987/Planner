@@ -4985,9 +4985,10 @@ function applyProfile(){
   document.documentElement.style.setProperty('--s20a',profile.color||COLORS[0][1]);
   var h1=document.querySelector('#r0 .greet h1');
   if(h1&&profile.name){
-    var cur=h1.textContent;
-    if(cur.indexOf('مصطفى')>=0)h1.textContent=cur.replace('مصطفى',profile.name);
-    else if(cur.indexOf(profile.name)<0&&cur.indexOf('،')>=0)h1.textContent=cur.split('،')[0]+'، '+profile.name;
+    var cur=h1.textContent,next=cur;
+    if(cur.indexOf('مصطفى')>=0)next=cur.replace('مصطفى',profile.name);
+    else if(cur.indexOf(profile.name)<0&&cur.indexOf('،')>=0)next=cur.split('،')[0]+'، '+profile.name;
+    if(next!==cur)h1.textContent=next;
   }
   var water=document.getElementById('count-0');
   var journal=document.querySelector('#r0 .bottomrow .bottomcard:not(#count-0)');
@@ -5181,5 +5182,223 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<style>
+/* sprint20-review: breathing room. The page was pinned to one 844 screen:
+   greeting/date/summary/check-in stacked with 2-4px gaps and 68px of dead
+   space stranded under the last card. Sections now distribute that space
+   (plus ~216px of real scroll) via additive margins, so every existing
+   state rule (habits 5-8, board3, sealed, low) keeps its own top and
+   simply shifts down with the rest. */
+.stage:has(#r0.on){height:max(100dvh,1064px)}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]):not(.sealed-day):has(#r0.on) .stage{height:max(100dvh,1112px)}
+html.sealed-day:has(#r0.on) .stage{height:max(100dvh,1088px)}
+html[data-energy="0"]:has(#r0.on) .stage{height:max(100dvh,948px)!important}
+html[data-energy="0"]:has(#r0 .moresteps:not([hidden])) .stage{height:max(100dvh,calc(828px + var(--low-n,5)*72px))!important}
+/* hero scene taller: sky/hills stretch a little, moon+cloud stay whole */
+#r0 .hero-back,#r0 .hero-garden,#r0 .hero-veil{height:308px}
+#r0 .hero-back{-webkit-mask-image:linear-gradient(180deg,#000 280px,transparent 308px);mask-image:linear-gradient(180deg,#000 280px,transparent 308px)}
+/* top hierarchy: greeting -> date/season -> calm summary -> check-in */
+#r0 .greet{margin-top:16px}
+#r0 .greet .date{margin-top:10px;line-height:24px}
+#r0 .greet .date .s20dot{display:none}
+#r0 .greet .date .s20sum{display:block;margin-top:6px;line-height:24px}
+.s20edit{margin-top:16px}
+#r0 .checkin{margin-top:84px}
+#r0 .checkin::before{top:-8px;height:132px}
+#r0 .checkin::after{content:'إزيك النهارده؟';position:absolute;top:2px;inset-inline-start:8px;font-size:14px;line-height:24px;font-weight:700;color:rgb(var(--cr));pointer-events:none}
+#r0 .moodstrip{margin-top:34px}
+#r0 .checkin .energy{margin-top:34px}
+#r0 .moodnote{margin-top:130px}
+/* habits: lanterns hang lower on longer threads, plaques and doors follow */
+#hang-0 .th{transform-origin:top;transform:scaleY(5.9)}
+html[data-habits="4"] #hang-0 .th:nth-child(2),html[data-habits="4"] #hang-0 .th:nth-child(11){transform:scaleY(5.15)}
+#hang-0 .lg{margin-top:168px}
+#hang-0 .nm{margin-top:168px}
+#r0 .roomdoor,#r0 .ghosttile,#r0 .moon{margin-top:182px}
+/* tasks and water/journal get their own air */
+#r0 .tasks{margin-top:198px}
+#r0 .bottomrow{margin-top:222px}
+#r0 .lowpanel{margin-top:52px}
+/* low day: the suggestion has done its job and the lanterns would peek
+   from behind the one-step card; both rest */
+html[data-energy="0"] #r0 .moodnote,html[data-energy="0"] #hang-0 .lg,html[data-energy="0"] #hang-0 .th{opacity:0;visibility:hidden;pointer-events:none}
+/* habit form actions stay reachable instead of clipping past the fold */
+.hsheet .hactions{position:sticky;bottom:0;padding:12px 0 calc(4px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,var(--raised-lo) 34%)}
+
+/* cycle2: taller hero uses slice scaling, which crops the moon at the left
+   edge; shift moon parts back in (cloud mark follows the disc rect), and
+   restore the season word into the date line above the calm summary */
+@media (max-width:699px){#r0 .moonpart{transform:translateX(48px)}}
+#r0 .greet .date{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+#r0 .greet .date .seasonword{display:inline-flex!important;position:static;width:auto;margin:0;padding:0 2px;order:2;font-size:13px;font-weight:600;color:rgb(var(--cr)/.78);background:none;border:0}
+#r0 .greet .date .s20sum{order:3;flex-basis:100%}
+@media (max-width:379px){
+ #r0 .checkin{margin-top:80px}
+ #r0 .moodnote{margin-top:126px}
+}
+</style>
+<style>
+/* blind-review fix (2026-12-27): the check-in card was a 256px pill stuck to
+   the inline-start edge, leaving a 106px void where the moon, pine and rope
+   fought each other; lantern threads ended 7-14px above their rings and the
+   outer threads ran ~110px visible against ~45px for the inner ones because
+   the card hid their tops. Now the scene sits clear above a full-width
+   check-in card, the suggestion strip is a full-width row under it, and the
+   rope hangs below the strip so no thread crosses card, moon or strip.
+   Threads are short, even and end inside the lantern rings. */
+@media (max-width:699px){
+ /* scene lifts clear of the card: moon disc, halo, cloud and both pines
+    finish above the card top instead of being clipped by it */
+ #r0 .hero-back{transform:translateY(-44px)}
+ /* full-width check-in card, 16px gutters both sides */
+ #r0 .checkin{margin-top:104px}
+ #r0 .checkin::before{top:0;left:0;right:0;width:auto;height:114px;border-radius:24px}
+ #r0 .checkin::after{top:8px;inset-inline-start:14px}
+ #r0 .moodstrip{left:12px;right:12px;width:auto;margin-top:32px;gap:6px}
+ #r0 .moodbtn{flex:1 1 0;width:auto;min-width:48px}
+ #r0 .checkin .energy{inset-inline:12px;width:auto;margin-top:34px;padding-inline:2px}
+ #r0 .checkin .energy input{flex:1 1 auto;min-width:0}
+ /* suggestion strip: full width, own row, rope and threads start below it */
+ #r0 .moodnote{left:16px;right:16px;width:auto;margin-top:134px;min-height:44px;
+  padding-inline:16px;justify-content:center;font-size:13.5px}
+ /* rope below the strip; threads even length, ending inside the rings */
+ #r0 .rope{transform:translateY(202px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+ html.sealed-day #r0 .rope{transform:translateY(202px)}
+ /* lanterns read as lit glass, not faint outlines */
+ #r0 .lg:not(.done) .panel{fill-opacity:.34}
+ #r0 .lg .flame{opacity:1}
+ #r0 .moodbtn svg{width:20px;height:20px}
+ #hang-0 .th{height:34px!important;transform:translateY(202px)!important}
+ #hang-0 .lg{margin-top:202px}
+ #hang-0 .nm{margin-top:202px}
+ html[data-habits="4"] #hang-0 .nm{height:78px!important}
+ #hang-0 .nm .plaque{height:100%;padding:5px 6px;gap:1px}
+ html.sealed-day #r0 .nm{height:78px!important}
+ #r0 .roomdoor,#r0 .ghosttile,#r0 .moon{margin-top:202px}
+ #r0 .tasks{margin-top:204px}
+ #r0 .bottomrow{margin-top:212px}
+ #r0 .lowpanel{margin-top:58px}
+ /* three-task board earns its own stage height so the last card keeps
+    the same bottom padding as the empty board instead of 26px */
+ html:has(#r0.board3.on) .stage{height:max(100dvh,1104px)}
+ html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]):has(#r0.board3.on) .stage{height:max(100dvh,1152px)}
+ /* low day: rope rests with the lanterns instead of crossing the panel */
+ html[data-energy="0"] #r0 .rope{opacity:0;visibility:hidden}
+ html[data-energy="0"]:has(#r0.on) .stage{height:max(100dvh,924px)!important}
+ /* low day ground: content distributes, lantern is larger, lit, grounded */
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))){gap:18px}
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))) .step.lead{min-height:96px}
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))) .restcard.quiet{padding-top:16px;padding-bottom:16px}
+ #r0 .lowlantern{width:88px;height:124px;bottom:17%;opacity:1;
+  filter:brightness(1.14) drop-shadow(0 0 18px rgb(242 211 138/.38))}
+ #r0 .lowlantern svg{width:88px;height:124px}
+ #r0 .lowlantern::before{inset:-58px -72px;opacity:1;
+  background:radial-gradient(ellipse 50% 50% at 50% 54%,rgb(242 211 138/.34),rgb(242 211 138/.12) 46%,transparent 72%)}
+ #r0 .lowlantern::after{width:150px;height:22px;bottom:-16px;
+  background:radial-gradient(ellipse,rgb(242 211 138/.30),transparent 70%)}
+ /* current-task accent bar sits inside the row edge, not clipped by it */
+ #r0 .trow.now::before{right:auto;left:7px;border-radius:999px}
+}
+@media (max-width:379px){
+ #r0 .checkin{margin-top:104px}
+ #r0 .moodnote{margin-top:134px;width:auto;font-size:13px}
+ /* 320 habit plaques: subtext gets real padding instead of touching edges */
+ #hang-0 .nm .plaque{padding-inline:7px}
+ #r0 .nm .pname{font-size:15px;line-height:22px}
+ #r0 .nm .pstate{font-size:12px;line-height:17px}
+}
+</style>
+
+<style>
+/* sprint20-review-polish: inner rooms breathe like the taller scrolling
+   home. Measured before (390x844): habits title y16, beds end 776, dead
+   68; habits8 beds end 1132 clipped by the 844 stage (care+beds
+   unreachable); water controls end 536, dead 308, glass centred x250
+   against controls x195; calendar toBal ends 742, dead 102; journal
+   page->close gap 132; balance legend ends 504, dead 340, empty legend
+   an 18px bar; low gap quiet->lantern 74, lantern base 21 below fold.
+   Rooms get their own stage heights and distributed air; absolute rooms
+   shift by margin/top, the flow habits room by padding/gaps. */
+@media (max-width:699px){
+ /* stage heights per room (scroll, like home) */
+ .stage:has(#r1.on){height:max(100dvh,924px)}
+ html:is([data-habits="5"],[data-habits="6"]):has(#r1.on) .stage{height:max(100dvh,1104px)}
+ html:is([data-habits="7"],[data-habits="8"]):has(#r1.on) .stage{height:max(100dvh,1264px)}
+ .stage:has(#r2.on){height:max(100dvh,884px)}
+ .stage:has(#r3.on){height:max(100dvh,900px)}
+ .stage:has(#r4.on){height:max(100dvh,884px)}
+ .stage:has(#r5.on){height:max(100dvh,940px)}
+ /* habits room: top air, wider section gaps */
+ #home-1{padding-top:30px}
+ #r1 .back{top:24px}
+ #home-1 .roomhint{margin-top:6px;margin-bottom:22px}
+ html[data-habits] #home-1 .habittools{margin-bottom:24px}
+ #home-1 #cards-1{gap:24px 12px}
+ html[data-habits] #home-1 .room-actions{margin-top:24px}
+ html[data-habits] #home-1 .carebtn{min-height:84px;height:84px}
+ html[data-habits] #home-1 .habitfoot.beds{margin-top:24px;padding:16px}
+ /* water: glass centred with its controls, larger, grounded lower */
+ #r2 .back{top:32px}
+ #r2 #count-2{top:124px;left:50%}
+ #r2 .hair{top:648px;left:calc(50% - 50px)}
+ #water-2{transform:translate(-55px,72px) scale(1.3);transform-origin:64% 36%}
+ #r2 .scrim{top:576px;left:50%}
+ #r2 .mylbl{top:579px;left:50%}
+ #r2 .wctrl{top:684px}
+ #r2 .wbtn{min-height:54px}
+ #r2 .sealednote{top:auto;bottom:118px}
+ /* calendar: header air, grid lower, stats and door distributed */
+ #r3 .back{top:32px}
+ #mon-3{margin-top:16px}
+ #mNext-3,#mPrev-3{margin-top:16px}
+ #r3 .calsub{margin-top:16px}
+ #grid-3{transform:translateY(40px)}
+ #r3 .calstats{top:604px}
+ #r3 .calstat{padding-top:18px;padding-bottom:18px}
+ #r3 #toBal-3{top:748px;height:58px}
+ /* journal: title air, page lower and taller, close within reach */
+ #r4 .back{top:32px}
+ #r4 .jtitle{top:40px}
+ #r4 #page-4{margin-top:28px;height:532px}
+ #r4 #close-4{top:780px;bottom:auto;min-height:48px}
+ #glow-4{bottom:64px}
+ /* balance: header air, ring larger and lower, legend distributed */
+ #r5 .back{top:32px}
+ #r5 #mon-5{top:46px}
+ #r5 .balsub{top:82px}
+ #r5 .hollow{top:306px}
+ #ring-5{transform:translateY(80px) scale(1.14);transform-origin:50% 38%}
+ #r5 #big-5,#r5 #of-5{margin-top:116px}
+ #r5 #legend-5{top:656px}
+ #r5 #legend-5:empty{display:none}
+ /* sheets: a little more top air, actions keep safe-area pad */
+ .hsheet,.sheet{padding-top:26px}
+ /* low day: distribute the panel, lantern grounded closer (gap<=40) */
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))){gap:22px}
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))) .restcard.intro{padding-top:14px;padding-bottom:14px}
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))) .step.lead{min-height:106px}
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))) .morebtn{min-height:56px}
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))) .restcard.quiet{padding-top:19px;padding-bottom:19px}
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))) .lowlantern{width:92px;height:130px;bottom:79px}
+ #r0 .lowpanel:not(:has(.moresteps:not([hidden]))) .lowlantern svg{width:92px;height:130px}
+ html[data-energy="0"]:has(#r0.on):not(:has(#r0 .moresteps:not([hidden]))) .stage{height:max(100dvh,936px)!important}
+}
+</style>
+
+<script>
+/* sprint20-review-polish: window scroll is per-room now that home is
+   taller than the rooms; entering a room starts at its top, returning
+   home restores where mostafa left it. Idempotent observer, no DOM
+   writes (identity-freeze lesson). */
+(function(){var cur=document.documentElement.getAttribute('data-room')||'0',saved={},hist=[];
+addEventListener('scroll',function(){hist.push([Date.now(),window.scrollY]);if(hist.length>24)hist.shift();},{passive:true});
+new MutationObserver(function(){var k=document.documentElement.getAttribute('data-room')||'0';
+if(k===cur)return;var now=Date.now(),past=null;for(var i=hist.length-1;i>=0;i--){if(hist[i][0]<=now-100){past=hist[i][1];break;}}
+saved[cur]=past!=null?past:window.scrollY;cur=k;var y=saved[k]||0;window.scrollTo(0,y);[90,240,520].forEach(function(t){setTimeout(function(){if(cur===k&&window.scrollY<y-4)window.scrollTo(0,y);},t);});})
+.observe(document.documentElement,{attributes:true,attributeFilter:['data-room']});})();
+</script>
 </body>
 </html>
