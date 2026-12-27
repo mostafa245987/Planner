@@ -1229,6 +1229,22 @@ html.sealed-day #r0 .nm{transition:scale 100ms var(--ease-out)}
 html.sealed-day #r0 .nm:active{scale:.98}
 html.sealed-day #r0 .nm:active .plaque{filter:brightness(1.18)}
 @media (prefers-reduced-motion:reduce){html.sealed-day #r0 .nm:active{scale:none}}
+
+/*s17 overlap fix*/
+@media(max-width:699px){
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]):not(.sealed-day) #r0:not(.board3):not(:has(.emptymoment)) .bottomrow{top:698px}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]):not(.sealed-day) #r0.board3 .bottomrow{top:746px}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]).sealed-day #r0.board3 .bottomrow{top:776px}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]):not(.sealed-day):not(:has(#r0 .emptymoment)):has(#r0.on:not(.board3)) .stage{height:max(100dvh,906px)}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]):not(.sealed-day):has(#r0.on.board3) .stage{height:max(100dvh,954px)}}
+@media(min-width:700px){
+#r0 .tasks{width:auto;transform:none}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]) #r0 .tasks,html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]).sealed-day #r0 .tasks{top:524px}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]) #r0 .bottomrow,html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]) #r0:has(.emptymoment) .bottomrow{top:800px}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]) #r0.board3 .bottomrow{top:840px;height:150px}
+html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]) #r0.board3 .bottomcard{height:150px}
+html.sealed-day #r0 .bottomrow,html.sealed-day #r0.board3 .bottomrow,html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]).sealed-day #r0 .bottomrow{top:896px;height:72px}
+html.sealed-day #r0 .bottomcard,html.sealed-day #r0.board3 .bottomcard,html:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]).sealed-day #r0 .bottomcard,html.sealed-day:is([data-habits="5"],[data-habits="6"],[data-habits="7"],[data-habits="8"]) #r0 #count-0{height:72px}}
 </style>
 </head>
 <body>
